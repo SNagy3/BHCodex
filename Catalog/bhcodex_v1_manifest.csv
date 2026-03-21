@@ -1,0 +1,11 @@
+artifact_name,artifact_type,source_stage,ai_generated,human_verified,verification_notes,replication_tier,claim_ids,file_exists
+bhcodex_v1_atlas.csv,data,build_atlas,True,False,1604 rows (1604 valid); anchor rows added,single_run,C-ATLAS-001,True
+bhcodex_v1_anomaly_log.csv,diagnostic,build_atlas,True,False,zero anomalies this run,single_run,,True
+bhcodex_v1_both_invariants.png,figure,build_atlas,True,False,K_norm and C_norm vs u for all models,single_run,C-ATLAS-001,True
+bhcodex_v1_fingerprint.png,figure,build_atlas,True,False,fingerprint diagram with analytic tangent slopes,single_run,"C-ATLAS-001,C-THEOREM-001",True
+bhcodex_v1_compare_pairs.csv,data,compare,True,False,shared K_norm grid; signed_area added,single_run,C-COMPARE-001,True
+bhcodex_v1_compare_figure.png,figure,compare,True,False,fingerprint + delta_C(K) two-panel,single_run,C-COMPARE-001,True
+bhcodex_v1_catalog_projection.csv,data,project_catalog,True,False,catalog=bhcodex_master_catalog.csv; Layer B model-conditional,single_run,C-CATALOG-001,True
+bhcodex_v1_catalog_figure.png,figure,project_catalog,True,False,projection onto model curves per panel,single_run,C-CATALOG-001,True
+bhcodex_v1_claim_ledger_stub.csv,ledger,project_catalog,True,False,5 claims stubbed; requires human review before publication,single_run,all,True
+bhcodex_v1_manifest.csv,manifest,run_all,True,False,"models=hayward,bardeen,dymnikova,simpvis; n=400; generated=2026-03-21T00:00:49Z",single_run,,True

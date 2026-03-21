@@ -1,0 +1,7 @@
+model_a,model_b,K_min_overlap,K_max_overlap,n_overlap_points,max_abs_dC,rms_dC,K_at_max_dC,C_a_at_max,C_b_at_max,interpretation_flag,signed_area
+hayward,bardeen,1.0,1.07626161,2000,0.36392987,0.20322047,1.07626161,0.36435841,0.72828828,clearly_separable,-0.013392923487319675
+hayward,dymnikova,,,0,,,,,,dymnikova_degenerate_K_norm,
+hayward,simpvis,1.0,1.07626161,2000,0.38350382,0.21213237,1.07626161,0.36435841,0.74786224,clearly_separable,-0.013920955522314378
+bardeen,dymnikova,,,0,,,,,,dymnikova_degenerate_K_norm,
+bardeen,simpvis,1.0,1.10346112,2000,0.03352018,0.01572934,1.10346112,0.64454742,0.6780676,marginally_separable,-0.0012435005928615802
+dymnikova,simpvis,,,0,,,,,,dymnikova_degenerate_K_norm,
