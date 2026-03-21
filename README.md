@@ -2,7 +2,7 @@
 
 **Fingerprint Classification of Regular Black Hole Models via the Joint Exterior–Interior ISCO Invariant and Kerr–Hayward Precision Forecasts**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19152410.svg)](https://doi.org/10.5281/zenodo.19152410)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 
