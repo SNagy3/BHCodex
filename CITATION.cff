@@ -13,7 +13,7 @@ version: "1.0"
 date-released: "2026-03-21"
 license: MIT
 repository-code: "https://github.com/SNagy3/BHCodex"
-doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.19152410"
 
 abstract: >
   BHCodex is a Python framework for classifying regular black hole models
@@ -47,7 +47,7 @@ references:
         given-names: Stephen
     journal: "Physical Review D"
     year: 2026
-    notes: "arXiv:XXXX.XXXXX"
+
 
   - type: software
     title: "BHRuler v2.1: Cross-scale black hole survey and gravitational unit toolkit"
