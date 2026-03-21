@@ -78,7 +78,7 @@ BHCodex/
 ├── requirements.txt
 ├── CITATION.cff
 │
-├── bhcodex/                        # Core pipeline
+├── BHcodex/                        # Core pipeline
 │   ├── bhcodex_models.py           # Metric functions + MODELS registry
 │   ├── bhcodex_build_atlas.py      # ISCO + VIG scanner, dual anchor gate
 │   ├── bhcodex_compare.py          # Pairwise fingerprint separation
@@ -88,7 +88,7 @@ BHCodex/
 │   ├── bhcodex_kerr_residual.py    # u upper limits from catalog
 │   └── bhcodex_precision_forecast.py  # σ_K required-precision surface
 │
-├── catalog/                        # Data outputs
+├── Catalog/                        # Data outputs
 │   ├── bhcodex_master_catalog.csv  # 49-object cross-scale survey
 │   ├── bhcodex_v1_atlas.csv        # 4-model fingerprint atlas (804 rows)
 │   ├── bhcodex_v1_compare_pairs.csv
@@ -102,7 +102,7 @@ BHCodex/
 │   ├── bhcodex_kerr_precision_surface.csv
 │   └── bhcodex_kerr_u_constraints.csv
 │
-├── figures/                        # All publication figures
+├── Figures/                        # All publication figures
 │   ├── bhcodex_v1_fingerprint.png
 │   ├── bhcodex_v1_both_invariants.png
 │   ├── bhcodex_v1_compare_figure.png
@@ -117,7 +117,7 @@ BHCodex/
 │   ├── bhcodex_kerr_falsifiability.png
 │   └── bhcodex_kerr_u_constraints_figure.png
 │
-└── paper/                          # Submission package
+└── Paper/                          # Submission package
     ├── bhcodex_paper_final.tex     # PRD revtex4-2 source
     ├── bhcodex.bib                 # 17 BibTeX entries
     └── bhcodex_paper_final.pdf     # Compiled draft
