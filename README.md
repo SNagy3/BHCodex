@@ -192,7 +192,7 @@ If you use BHCodex in your research, please cite:
   title        = {{BHCodex} v1.0: Fingerprint classification of
                   regular black hole models},
   year         = {2026},
-  doi          = {10.5281/zenodo.XXXXXXX},
+  doi          = {10.5281/zenodo.19152410},
   url          = {https://github.com/SNagy3/BHCodex}
 }
 ```
