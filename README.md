@@ -48,12 +48,13 @@ git clone https://github.com/SNagy3/BHCodex.git
 cd BHCodex
 pip install -r requirements.txt
 
-# Run the full pipeline
-python bhcodex/bhcodex_run_all.py \
+# Full pipeline (works from repo root)
+python -m BHCodex.bhcodex_run_all \
     --catalog catalog/bhcodex_master_catalog.csv \
     --output results/bhcodex_v1 \
-    --n 400 \
-    --kerr_spin
+    --n 400
+
+# Outputs appear in ./results/ and ./catalog/
 
 # Run the Kerr–Hayward atlas
 python bhcodex/bhcodex_kerr_atlas.py \
