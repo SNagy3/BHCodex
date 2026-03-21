@@ -48,23 +48,22 @@ git clone https://github.com/SNagy3/BHCodex.git
 cd BHCodex
 pip install -r requirements.txt
 
-# Full pipeline (works from repo root)
+# === Full pipeline (ISCO + VIG fingerprint atlas) ===
+# Works from repo root — uses package import for capital BHCodex/ folder
 python -m BHCodex.bhcodex_run_all \
-    --catalog catalog/bhcodex_master_catalog.csv \
+    --catalog Catalog/bhcodex_master_catalog.csv \
     --output results/bhcodex_v1 \
     --n 400
 
-# Outputs appear in ./results/ and ./catalog/
-
-# Run the Kerr–Hayward atlas
-python bhcodex/bhcodex_kerr_atlas.py \
-    --catalog catalog/bhcodex_master_catalog.csv \
+# === Kerr–Hayward atlas ===
+python -m BHCodex.bhcodex_kerr_atlas \
+    --catalog Catalog/bhcodex_master_catalog.csv \
     --output results/bhcodex_kerr \
     --n 200
 
-# Run the precision forecast
-python bhcodex/bhcodex_precision_forecast.py \
-    --atlas results/bhcodex_kerr_kerr_atlas.csv \
+# === Precision forecast surface ===
+python -m BHCodex.bhcodex_precision_forecast \
+    --atlas results/bhcodex_kerr/bhcodex_kerr_kerr_atlas.csv \
     --output results/bhcodex_kerr
 ```
 
