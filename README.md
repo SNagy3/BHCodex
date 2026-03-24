@@ -213,4 +213,3 @@ MIT License. See [LICENSE](LICENSE).
 
 Stephen Nagy — Independent Researcher, Cleveland, Ohio  
 GitHub: [@SNagy3](https://github.com/SNagy3)
-Email: Nagy.Stephen.3@gmail.com
