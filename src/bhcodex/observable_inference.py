@@ -8,14 +8,18 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.optimize import least_squares
 NAMES=("orbital_frequency_Hz","radial_frequency_Hz","critical_diameter_rad","static_redshift_factor")
-@lru_cache(maxsize=8192)
+@lru_cache(maxsize=4096)
+def _critical(model,u):
+    from bhruler3.optics import critical_impact
+    return critical_impact(model,u)
+@lru_cache(maxsize=65536)
 def shape(model,q,R=8.):
     from bhruler3.geometry import CAPS,landmarks,orbit,jets
     from bhruler3.optics import critical_impact
     if q<0 or q>=CAPS[model]**2 and q!=0:raise ValueError("deformation")
     u=math.sqrt(q);f=orbit(model,R,u)
     if f["radial2"]<=0:raise ValueError("unstable orbit")
-    return np.array([math.sqrt(f["omega2"])/(2*math.pi),math.sqrt(f["radial2"])/(2*math.pi),2*critical_impact(model,u),math.sqrt(jets(model,R,u)[0])])
+    return np.array([math.sqrt(f["omega2"])/(2*math.pi),math.sqrt(f["radial2"])/(2*math.pi),2*_critical(model,u),math.sqrt(jets(model,R,u)[0])])
 def signature(model,logm,q,R=8.,distance_pc=1000.):
     from bhruler3.geometry import scales
     if distance_pc<=0:raise ValueError("distance")
