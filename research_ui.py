@@ -18,8 +18,8 @@ from bhcodex.observables import sv_exact
 ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title="BHCodex Observatory",layout="wide")
 st.title("BHCodex Observatory")
-st.caption("RC3 development | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
-panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Scientific documentation"])
+st.caption("RC4 development | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
+panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Reconstruction Observatory","Scientific documentation"])
 
 def table(df,name):
     st.dataframe(df,hide_index=True)
@@ -84,6 +84,22 @@ try:
         h=r**(-n);res=response(h)
         table(pd.DataFrame({"Observable":list(res),"Exact derivative":[str(v) for v in res.values()]}),"response")
         st.latex(r"\alpha_n=-\frac{4^n}{2n^2-n+1}")
+    elif panel=="Reconstruction Observatory":
+        st.caption("Synthetic momentum-parametrized interior data; assume reciprocal metric and known outer radius.")
+        try:
+            from vig.geometry import critical
+            from vig.inverse import forward,density,cumulative_from_linear_data
+            name=st.selectbox("Reciprocal metric",["schwarzschild","hayward","bardeen","reissner_nordstrom"])
+            u=0. if name=="schwarzschild" else .5*MODELS[name].u_ext
+            f=critical(name,u)
+            h=st.slider("Assumed horizon radius",.95*f["r_outer"],1.05*f["r_outer"],f["r_outer"])
+            if st.button("Reconstruct geometry"):
+                z=np.linspace(0,.95*f["W"],129)[1:]
+                y=[forward(name,u,w)[0] for w in z]
+                r,A=cumulative_from_linear_data(z,y,h)
+                df=pd.DataFrame({"z":z,"reconstructed radius":r,"true radius":[density(name,u,w)[1] for w in z]})
+                st.line_chart(df.set_index("z"));table(df,"inverse_geometry")
+        except ImportError:st.info("Install pinned VIG Alpha.3 source.")
     elif panel=="Research catalog":
         dirs=[ROOT/x for x in ("alpha2_artifacts","alpha3_artifacts","alpha4_artifacts","beta1_artifacts","research_artifacts")]
         files=[p for d in dirs if d.is_dir() for p in sorted(d.glob("*.csv"))]

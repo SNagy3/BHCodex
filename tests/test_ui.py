@@ -10,3 +10,11 @@ def test_panel(panel):
     assert not app.exception
     app.sidebar.radio[0].set_value(panel).run()
     assert not app.exception
+
+def test_reconstruction_workspace():
+    pytest.importorskip("vig")
+    a=AppTest.from_file(Path(__file__).resolve().parents[1]/"research_ui.py",default_timeout=30).run()
+    a.sidebar.radio[0].set_value("Reconstruction Observatory").run()
+    a.button[0].click().run()
+    assert not a.exception and not a.error
+    assert len(a.dataframe)>0
