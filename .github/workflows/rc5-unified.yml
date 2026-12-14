@@ -17,21 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHRuler
-          ref: 02062dfeedc02ef86ea1608bef957cd9f4798d3a
+          ref: 93f42b00c32e4e702676f195313e9349cd99fdfb
           path: _bhr
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/VIG-Framework
-          ref: fc5db5472798ef1af6fc37e57492390b5d792b57
+          ref: c018be076a399b3a5e695a4c5faba198523d91c0
           path: _vig
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          test "$(git -C _bhr rev-parse HEAD)" = "02062dfeedc02ef86ea1608bef957cd9f4798d3a"
-          test "$(git -C _vig rev-parse HEAD)" = "fc5db5472798ef1af6fc37e57492390b5d792b57"
+          test "$(git -C _bhr rev-parse HEAD)" = "93f42b00c32e4e702676f195313e9349cd99fdfb"
+          test "$(git -C _vig rev-parse HEAD)" = "c018be076a399b3a5e695a4c5faba198523d91c0"
           python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
       - run: python -m pytest -q
       - run: cd _bhr && python -m pytest -q
