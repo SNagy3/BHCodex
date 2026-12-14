@@ -90,8 +90,10 @@ Galerkin spectra and artifact manifest checks. Insert reviewed numerical
 tables only after inspecting the generated reports and files.
 
 ## 7. Scope and related work
-Compact Schwarzschild-like configurations with p_r=−rho already appear
-in related work (arXiv:2509.00899); shadow degeneracy was studied by
+Compact Schwarzschild-like configurations with p_r=−rho and regular
+centers already appear in Zaslavskii (arXiv:2509.00899), Ovalle
+(PRD 109 104032, 2024), and Casadio et al. (PRD 111 064036, 2025);
+no novelty is asserted for the compact core itself; shadow degeneracy was studied by
 Lima Junior et al. (PRD 103 084040, 2021). Christodoulou and Rovelli
 (PRD 91 064046, 2015) provide the volume anchor. Simpson and Visser
 (JCAP 02 042, 2019) give the black-bounce geometry. Carballo-Rubio et al.

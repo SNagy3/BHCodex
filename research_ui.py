@@ -1,38 +1,91 @@
-"""Accessible experimental explorer; tables and CSV exports alongside charts."""
-import streamlit as st
-import pandas as pd
+"""BHCodex Observatory: research interface, not a calibrated telescope."""
+from pathlib import Path
 import numpy as np
-from bhcodex.geometry import MODELS
-from bhcodex.response import NAMES
+import pandas as pd
+import streamlit as st
+from bhcodex.geometry import MODELS,fingerprint,r
 from bhcodex.multidimensional import vector
-from bhcodex.nonuniqueness import core,exact_fingerprint
+from bhcodex.response import NAMES,response
+from bhcodex.nonuniqueness import core
+from bhcodex.horizon_audit import horizons_core,triple_core,triple_horizon
 from bhcodex.euler_lagrange import solve_stationary
 from bhcodex.rotating import extremal_u
+from bhcodex.spectral import spectrum
 from bhcodex.kerr import solve
+from bhcodex.inference import grid_posterior
+from bhcodex.observables import sv_exact
 
-st.title("BHCodex | Research explorer")
-st.caption("Experimental geometry in G=c=M=1. Restricted interior volume, not observational inference.")
-t1,t2,t3=st.tabs(["Static geometry","Exact degeneracy","Rotating geometry"])
-with t1:
-    name=st.selectbox("Metric",list(MODELS))
-    f=st.slider("Fraction of extremal parameter",0.,.99,.3) if name!="schwarzschild" else 0.
-    try:
-        v=vector(name,f*MODELS[name].u_ext)
-        df=pd.DataFrame({"Observable":NAMES,"Normalized value":v})
-        st.dataframe(df,hide_index=True);st.bar_chart(df.set_index("Observable"))
-        st.download_button("Download fingerprint CSV",df.to_csv(index=False),"fingerprint.csv")
-    except ValueError as e:st.error(str(e))
-with t2:
-    b=st.slider("Core matching radius (M)",.2,1.49,1.)
-    df=pd.DataFrame([dict(r=x,**core(x,b)) for x in np.linspace(0,3,301)])
-    st.write("All eight selected fingerprints are identical to Schwarzschild under the specified prescription.")
-    st.dataframe(pd.DataFrame({"Observable":NAMES,"Normalized value":list(exact_fingerprint(b).values())}),hide_index=True)
-    st.line_chart(df.set_index("r")[["mass"]]);st.line_chart(df.set_index("r")[["rho","pr","pt"]])
-    st.download_button("Download core profile CSV",df.to_csv(index=False),"core.csv")
-with t3:
-    a=st.slider("Spin a*",0.,.99,.5)
-    f=st.slider("Fraction of rotating extremal deformation",0.,.9,.3,key="rot")
-    try:
-        p=f*extremal_u(a);v=solve_stationary(a,p);e=solve(a,p)
-        st.json(dict(**v,K_norm=e["K_norm"]))
-    except ValueError as e:st.error(str(e))
+ROOT=Path(__file__).resolve().parent
+st.set_page_config(page_title="BHCodex Observatory",layout="wide")
+st.title("BHCodex Observatory")
+st.caption("Beta.1 | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
+panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Scientific documentation"])
+
+def table(df,name):
+    st.dataframe(df,hide_index=True)
+    st.download_button("Download "+name+" CSV",df.to_csv(index=False),name+".csv","text/csv")
+
+try:
+    if panel=="Geometry explorer":
+        model=st.selectbox("Metric",list(MODELS))
+        f=st.slider("Fraction of extremal deformation",0.,.99,.3) if model!="schwarzschild" else 0.
+        p=f*MODELS[model].u_ext
+        result=fingerprint(model,p)
+        st.subheader("Horizon and orbit")
+        table(pd.DataFrame({"Quantity":list(result),"Value":[str(v) for v in result.values()]}),"geometry")
+        st.subheader("Normalized geometric fingerprint")
+        table(pd.DataFrame({"Observable":NAMES,"Normalized value":vector(model,p)}),"fingerprint")
+    elif panel=="Fingerprint atlas":
+        models=st.multiselect("Models",list(MODELS),default=["hayward","bardeen","simpson_visser"])
+        n=st.slider("Samples per family",11,101,21,step=10)
+        if st.button("Compute selected atlas") and models:
+            df=pd.DataFrame([dict(model=name,u=p,**dict(zip(NAMES,vector(name,p)))) for name in models for p in ([0.] if name=="schwarzschild" else np.linspace(0,.95*MODELS[name].u_ext,n))])
+            table(df,"atlas");st.scatter_chart(df,x="K_norm",y="C_norm",color="model")
+    elif panel=="Interior laboratory":
+        a=st.slider("Dimensionless spin",0.,.99,.5)
+        f=st.slider("Fraction of extremal deformation",0.,.9,.3)
+        if st.button("Solve stationary interior"):
+            u=f*extremal_u(a);v=solve_stationary(a,u,profile=True);e=solve(a,u)
+            p=v.pop("profile");sp=spectrum(a,u,profile=p)
+            st.json(dict(**v,K_norm=e["K_norm"],largest_Ritz_eigenvalue=sp["largest_eigenvalue"]))
+            df=pd.DataFrame({"x=cos(theta)":p[0],"r/M":p[1],"dr/dx":p[2]})
+            st.line_chart(df.set_index("x=cos(theta)")[["r/M"]]);table(df,"stationary_profile")
+            st.caption("Stationary axisymmetric solution and finite Galerkin spectrum, not global maximality.")
+    elif panel=="Physical admissibility":
+        b=st.slider("Core matching radius b/M",.3,1.49,1.)
+        kind=st.radio("Inner horizon construction",["Simple","Triple"])
+        h=horizons_core(b);x=h["r_inner"]
+        if kind=="Triple":h=triple_horizon(b)
+        grid=np.unique(np.r_[np.linspace(0,3,301),np.linspace(.6*x,1.4*x,301)])
+        df=pd.DataFrame([dict(r=y,**(core(y,b) if kind=="Simple" else triple_core(y,b,x))) for y in grid])
+        st.json(h)
+        st.line_chart(df.set_index("r")[["NEC","WEC","DEC","SEC"]]);table(df,"stress_profile")
+        st.caption("Effective stress tensor only; zero surface gravity does not imply stability.")
+    elif panel=="Inverse observatory":
+        p=st.slider("Synthetic Simpson–Visser deformation",0.,1.5,1.)
+        sigma=st.slider("Additive normalized uncertainty",.001,.05,.01)
+        grid=np.linspace(0,1.5,151)
+        pred=np.array([[sv_exact(x)[k] for k in ("K_norm","C_norm","surface_gravity_norm")] for x in grid])
+        obs=np.array([1.,1.,sv_exact(p)["surface_gravity_norm"]])
+        prior=np.full(len(grid),-np.log(len(grid)))
+        df=pd.DataFrame({"u/M":grid,"K,C only":grid_posterior(pred[:,:2],obs[:2],np.eye(2)*sigma**2,prior),"K,C,surface gravity":grid_posterior(pred,obs,np.eye(3)*sigma**2,prior)})
+        st.line_chart(df.set_index("u/M"));table(df,"synthetic_posterior")
+        st.caption("Toy Gaussian likelihood, noiseless synthetic central values. Not a telescope forecast.")
+    elif panel=="Mathematical laboratory":
+        n=st.slider("Lapse power n",1,12,4)
+        h=r**(-n);res=response(h)
+        table(pd.DataFrame({"Observable":list(res),"Exact derivative":[str(v) for v in res.values()]}),"response")
+        st.latex(r"\alpha_n=-\frac{4^n}{2n^2-n+1}")
+    elif panel=="Research catalog":
+        dirs=[ROOT/x for x in ("alpha2_artifacts","alpha3_artifacts","alpha4_artifacts","beta1_artifacts","research_artifacts")]
+        files=[p for d in dirs if d.is_dir() for p in sorted(d.glob("*.csv"))]
+        if not files:st.info("Generate or extract a workflow artifact directory in this project to browse its tables.")
+        else:
+            f=st.selectbox("Generated CSV",files,format_func=lambda p:str(p.relative_to(ROOT)))
+            table(pd.read_csv(f),f.stem)
+    else:
+        st.markdown("Read the definitions, assumptions, proofs and limitations before using outputs.")
+        for name,path in [("Review manuscript","Paper/bhcodex_v2_beta1_review.md"),("Proof audit","docs/BETA1_THEOREMS.md"),("Claim ledger","docs/claim_ledger.csv"),("Review protocol","docs/INDEPENDENT_REVIEW.md"),("Interoperability standard","docs/INTEROPERABILITY_STANDARD.md")]:
+            st.markdown(f"[{name}](https://github.com/SNagy3/BHCodex/blob/research/v2-foundations/{path})")
+except (ValueError,ArithmeticError) as exc:
+    st.error(str(exc))
