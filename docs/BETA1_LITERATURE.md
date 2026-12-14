@@ -34,3 +34,5 @@ Scope: abstract-level targeted literature check, Dec 14 2026. No priority
 claim for finite-observable non-uniqueness, energy-condition obstruction,
 inner-extremal constructions or variational methods. Need full-text
 comparison, citation expansion, independent reviewer and database search.
+
+Additional direct overlap: General approach to vacuum nonsingular black holes: exact solutions from equation of state, arXiv:2509.00899, https://arxiv.org/abs/2509.00899. Its abstract explicitly includes compact Schwarzschild-like configurations with p_r=-rho. A full-text comparison is required; neither compact cores nor the vacuum equation of state should be claimed as novel.
