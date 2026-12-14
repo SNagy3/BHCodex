@@ -1,0 +1,143 @@
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\hypersetup{colorlinks=true,allcolors=blue}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KN}{K_{\rm n}}
+\newcommand{\CN}{C_{\rm n}}
+\begin{document}
+\title{Finite exterior--interior black hole fingerprints: geometric response, non-injectivity and energy conditions}
+\author{Stephen L. Nagy}
+\affiliation{Independent research, Cleveland, Ohio, USA}
+\date{December 14, 2026 (v2.0 RC1; author-review draft)}
+\begin{abstract}
+We study a finite geometric fingerprint map for static spherical black hole metrics with fixed asymptotic mass and normalized time. A gauge-aware linear response generalizes the joint innermost stable circular orbit (ISCO) frequency and restricted constant-radius interior volume-rate fingerprint to eight descriptors. Beyond linear degeneracy, a continuum of compact regular-center mass profiles matched to Schwarzschild below its volume extremum yields exactly the same eight selected quantities. Nonnegative monotone densities in the reciprocal radial metric class satisfy the effective null and weak energy conditions; a nontrivial differentiable compact density with radial pressure equal to minus the density cannot satisfy the dominant energy condition everywhere. We reproduce the symbolic response coefficients and verify archived numerical results. Geometric non-injectivity is distinguished from matter viability, observational inference and global maximal-volume equivalence. This is an internally audited review candidate, not an independently reviewed publication.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Finite geometric descriptors can fail to uniquely reconstruct an unrestricted spacetime. Shadow degeneracy is established prior work \cite{lima}; regular Schwarzschild-matched interiors and the vacuum-like stress class are also known \cite{ovalle,casadio,zaslavskii}. Our narrower objective is to characterize the response and non-injectivity of a specified joint exterior--interior fingerprint, rather than introduce a novel class of regular black holes.
+
+The historical BHCodex work \cite{bhcodex} compared a normalized ISCO frequency and interior-volume growth coefficient. Here we correct the metric conventions and extend the fingerprint with six descriptors. Motivated by the covariant maximal-volume prescription \cite{cr}, we explicitly restrict the interior observable to stationary constant-radius tubes. An equality of this quantity does not establish an equality of arbitrary horizon-anchored maximal volumes. Rotating and inference experiments are treated in separate companion notes.
+\section{Definitions and domain}
+Use $G=c=M=1$ and fixed asymptotic mass, with time normalized at infinity. Write
+\begin{equation}ds^2=-A(r)\dd t^2+B(r)\dd r^2+R(r)^2\dd\Omega^2.\label{eq:metric}\end{equation}
+The exterior region has $A,B>0$ and $R'>0$ at the relevant radii. The static library takes $B=1/A$; the linear response permits independent radial perturbations. The reference is $A_0=1-2/r$, $B_0=1/A_0$, $R=r$. A lapse root is not by itself proof of a global event horizon. Where needed, a regular local Killing-horizon extension is assumed.
+
+Set $H_R=R^2$, $E=A\dot t$, $L=H_R\dot\phi$. The timelike radial equation is $AB\dot r^2=E^2-A(1+L^2/H_R)$. The circular conditions give
+\begin{align}
+D&=AH_R'-H_RA',\\
+\Omega^2&=A'/H_R',\\
+L^2&=H_R^2 A'/D,\quad E^2=A^2H_R'/D .\label{eq:orbit}
+\end{align}
+Select the physical exterior branch connected to large radius. In areal gauge, marginal stability at fixed $L$ gives
+\begin{equation}{\cal S}=3AA'+rAA''-2r(A')^2=0.\label{eq:isco}\end{equation}
+Not every root is an ISCO: the timelike orbit constraints and stable branch must also hold. The code differentiates the numerator and denominator of $L^2$ separately, avoiding division at the photon pole.
+
+Define $K=\Omega_{\rm ISCO}/(2\pi)$, $K_0=1/(2\pi6^{3/2})$, and the restricted volume rate
+\begin{equation}C=4\pi\max_{A<0}R^2\sqrt{-A}.\label{eq:volume}\end{equation}
+It is the induced volume per unit normalized Killing-coordinate length of a constant-radius tube in the declared positive radial domain; admissible throat endpoints are included. Schwarzschild has maximum at $r_*=3/2$ and $C_0=3\sqrt3\pi$. Restoring mass, $K=f_{\rm ISCO}GM/c^3$ and the geometric rate scales as $M^2$. This restriction does not solve the general horizon-anchored variational problem of Ref.~\cite{cr}.
+
+The photon critical impact parameter $b_{\rm ph}=R/\sqrt A$ is evaluated at the exterior unstable null orbit controlling capture from infinity. The binding efficiency is $\eta=1-E_{\rm ISCO}$, not a measured radiation efficiency. The outer horizon area is $4\pi R_h^2$, with surface gravity $\kappa=|A'|/(2\sqrt{AB})$ in the horizon limit. Linearization of the radial equation at fixed $E,L$ and conversion to $t$ gives, in areal gauge,
+\begin{equation}\Omega_r^2=\frac{A''-2(A')^2/A+3A'/r}{2B}.\label{eq:ep}\end{equation}
+Let ${\cal K}$ denote the Kretschmann scalar. Define
+\begin{equation}{\bf F}=(\KN,\CN,b_{\rm n},\eta_{\rm n},{\cal A}_{\rm n},\kappa_{\rm n},\Omega_{r,\rm n},{\cal K}_{\rm n}).\end{equation}
+The normalizations, respectively, are $K_0,C_0,3\sqrt3,1-\sqrt{8/9},16\pi,1/4,1/\sqrt{2048},48/8^6$. The last two are evaluated at fixed areal radius eight. All eight are one in Schwarzschild. They are geometric descriptors, not eight independently measured astronomical quantities.
+\section{Gauge-aware linear response}
+Assume differentiable perturbations and persistent isolated nondegenerate extrema on the selected branches. Write $A=A_0+\epsilon h$, $R=r+\epsilon q$, and $B=(1+2\epsilon p)/A+O(\epsilon^2)$. Inverting the radial coordinate yields $r=R-\epsilon q(R)+O(\epsilon^2)$, so the physical areal-gauge perturbations are
+\begin{equation}{\cal H}=h-A_0'q,\qquad {\cal P}=p-q'.\label{eq:gauge}\end{equation}
+A pure radial reparameterization has $h=A_0'q$, $p=q'$ and vanishes in both combinations. Denote the areal coordinate henceforth by $r$. Differentiation is with respect to $\epsilon$ at zero.
+
+For Eq.~(\ref{eq:isco}), ${\cal S}_0=2(r-6)/r^3$ and ${\cal S}_0'(6)=1/108$. Its first variation at six is
+\begin{equation}\delta{\cal S}(6)=[{\cal H}/18+2{\cal H}'/3+4{\cal H}'']_6.\end{equation}
+Thus $\delta r_I=-6[{\cal H}+12{\cal H}'+72{\cal H}'']_6$. Taking the total derivative of $\Omega=\sqrt{A'/(2r)}$ gives
+\begin{equation}\delta\KN=\tfrac32[{\cal H}+18{\cal H}'+72{\cal H}'']_6.\label{eq:dk}\end{equation}
+For $W=-r^4A$, $W_0(r_*)=27/16$ and $W'_0(r_*)=0$. The envelope theorem gives $\delta W=-r_*^4{\cal H}(r_*)$, hence
+\begin{equation}\delta\CN=-\tfrac32{\cal H}(3/2).\label{eq:dc}\end{equation}
+The independent radial coefficient does not enter the induced volume of a constant-radius tube. For ${\cal H}=c_n/r^n$ with $c_n\ne0$, the ratio is
+\begin{equation}\alpha_n=-\frac{4^n}{2n^2-n+1}.\label{eq:slope}\end{equation}
+In the fixed-mass class $n\ge2$; $n=1$ alters the asymptotic mass and is merely a formal algebraic case. A vanishing $\delta\KN$ makes the slope undefined. For even deformations the tangent is with respect to $u^2$, not $u$.
+
+The null orbit is an extremum of $r/\sqrt A$ and the timelike binding energy is stationary at the ISCO. Differentiation, including the outer horizon shift $\delta r_h=-2{\cal H}(2)$, gives
+\begin{align}
+\delta b_{\rm n}&=-\tfrac32{\cal H}(3),\\
+\delta\eta_{\rm n}&=-\frac{\sqrt2}{1-\sqrt{8/9}}[{\cal H}/3+2{\cal H}']_6,\\
+\delta{\cal A}_{\rm n}&=-2{\cal H}(2),\\
+\delta\kappa_{\rm n}&=[2{\cal H}'+2{\cal H}-{\cal P}]_2,\\
+\delta\Omega_{r,\rm n}&=[2{\cal H}+80{\cal H}'+384{\cal H}''-{\cal P}]_8.
+\end{align}
+The last expression follows directly from Eq.~(\ref{eq:ep}). In the static areal exterior define curvature components up to sign convention:
+\begin{align}
+k_1&=\frac{A''}{2AB}-\frac{A'^2}{4A^2B}-\frac{A'B'}{4AB^2},\\
+k_2&=\frac{A'}{2ABr},\quad k_3=\frac{B'}{2B^2r},\quad k_4=\frac{1-B^{-1}}{r^2}.
+\end{align}
+Since ${\cal K}=4(k_1^2+2k_2^2+2k_3^2+k_4^2)$, differentiation yields
+\begin{multline}
+\delta{\cal K}_{\rm n}=[-\tfrac83{\cal H}+\tfrac{64}3{\cal H}'-\tfrac{256}3{\cal H}''\\+\tfrac43{\cal P}-\tfrac{40}3{\cal P}']_8.
+\end{multline}
+For a basis of eight lapse powers $r^{-n}$ ($n=2,\ldots,9$) and four radial powers ($n=2,\ldots,5$), exact symbolic arithmetic gives rank eight and nullity four. This is a statement about a declared linear map, not about finite perturbations or universal observational sensitivity.
+
+For $\epsilon=u^2$, let $\KN=1+k_1\epsilon+k_2\epsilon^2/2+\cdots$ and $\CN=1+c_1\epsilon+c_2\epsilon^2/2+\cdots$. Series inversion for $k_1\ne0$ gives
+\begin{equation}\CN=1+\frac{c_1}{k_1}X+\frac{c_2k_1-c_1k_2}{2k_1^3}X^2+O(X^3),\quad X=\KN-1.\end{equation}
+For $F(z,\epsilon)=0$, $z_1=-F_\epsilon/F_z$, and $z_2=-(F_{\epsilon\epsilon}+2F_{z\epsilon}z_1+F_{zz}z_1^2)/F_z$. Applying total derivatives to the two extrema reproduces the coefficients in Table~\ref{tab:coeff}. The expansion is local, not an approximation valid to extremality.
+\begin{table}[b]\caption{Exact coefficients for reciprocal-lapse models. RN is a singular charged control.}\label{tab:coeff}\begin{ruledtabular}\begin{tabular}{lcc}Model&$\alpha$&$\beta$\\\hline Hayward&$-256/29$&$491904/24389$\\ Bardeen&$-4$&$53/8$\\ RN&$-16/7$&$376/147$\\\end{tabular}\end{ruledtabular}\end{table}
+\section{Exact non-injectivity}
+\subsection{Compact-core theorem}
+Take $m(r)=4\pi\int_0^r s^2\rho(s)\dd s$ with a nonnegative density of total mass one, support in $[0,b]$, $0<b<3/2$, a finite regular center and sufficiently differentiable matching. Set $A=1-2m/r$, $B=1/A$, $R=r$. The outer geometry and its neighborhood coincide exactly with Schwarzschild, fixing all seven exterior descriptors. For the restricted interior,
+\begin{align}
+ W&=2m(r)r^3-r^4\le2r^3-r^4,\\
+ 27/16-(2r^3-r^4)&=(r-3/2)^2(r^2+r+3/4)\ge0.
+\end{align}
+Equality holds at $r=3/2>b$, which is trapped. Thus $\CN=1$ and ${\bf F}={\bf1}$ exactly. No additional exterior extrema are introduced because the exterior metric is identical. This is non-injectivity of the selected map; it is not an equality of arbitrary maximal-volume constructions.
+\subsection{Explicit example}
+For $x=r/b$, set
+\begin{equation}m_b(r)=\begin{cases}\frac{315}{16}(x^3/3-3x^5/5+3x^7/7-x^9/9),&x<1,\\1,&x\ge1.\end{cases}\label{eq:core}\end{equation}
+The derivative inside is $315x^2(1-x^2)^3/(16b)$. The first three mass derivatives vanish at the match. At the center $A=1-105r^2/(8b^3)+O(r^4)$, giving ${\cal K}(0)=33075/(8b^6)$. Distinct $b$ values yield distinct central curvature while retaining the selected fingerprint. Finite center curvature is not equivalent to global geodesic completeness. Compact Schwarzschild interiors are prior art \cite{ovalle,casadio,zaslavskii}; the claim here concerns the particular joint map.
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/core_objective.pdf}\caption{Trapped-region volume objective. Three different cores share the exact reference maximum.}\label{fig:core}\end{figure}
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/core_curvature.pdf}\caption{Curvature profiles for the same three cores; the Schwarzschild reference diverges at zero.}\end{figure}
+\section{Effective energy conditions}
+The Einstein tensor in the reciprocal areal class yields
+\begin{equation}\rho=\frac{m'}{4\pi r^2},\quad p_r=-\rho,\quad p_t=-\rho-\frac r2\rho'.\label{eq:stress}\end{equation}
+The equal radial mixed eigenvalues preserve the relation in the trapped region. For Eq.~(\ref{eq:core}), $\rho=315(1-x^2)^3/(64\pi b^3)$. The density is nonnegative and decreasing; $\rho+p_r=0$ and $\rho+p_t=-r\rho'/2\ge0$. NEC and WEC hold in this effective stress class; SEC fails near the center.
+
+If DEC holds, $p_t\le\rho$ implies $(r^4\rho)'\ge0$. A nonzero nonnegative differentiable density cannot continuously vanish at a finite outer boundary under this inequality: for any $r_0>0$ with $\rho(r_0)>0$, $r^4\rho(r)\ge r_0^4\rho(r_0)>0$ for $r\ge r_0$. Thus DEC necessarily fails somewhere for a nontrivial compact profile with $p_r=-\rho$. For the explicit core the margin $\rho-p_t$ is proportional to $(1-x^2)^2(2-5x^2)$ and is negative for $\sqrt{2/5}<x<1$. This obstruction does not extend automatically to other stress classes, discontinuous shells, or independent $B$. Effective energy conditions are not a matter action or stability proof.
+
+The polynomial core has a simple inner zero: $m/r$ rises from zero, has at most one interior maximum since $(rm'-m)'=rm''$ changes sign once, and ends at $1/b>1/2$. It crosses $1/2$ once. A localized blend $A\mapsto A^3/L^2$ near that zero, with $L>|A|$ on its support and a $C^3$ cutoff, preserves sign and is no more negative wherever trapped. It retains the exterior and volume bound while giving a cubic inner zero and zero surface gravity. However, the sampled NEC and WEC are negative for the modified core (Fig.~\ref{fig:nec}). It is not an admissible replacement under those conditions. Inner-extremal geometries and their semiclassical limitations are prior art \cite{inner,semi,semi2026}; zero surface gravity alone does not prove stability.
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/core_energy.pdf}\caption{Sampled NEC margin for the original and triple-zero profiles at a common core radius. The negative modified margin is an explicit negative result.}\label{fig:nec}\end{figure}
+\section{Numerical verification}
+The principal static solver locates marginal roots on physical branches and separately optimizes $W$. A second solver minimizes the exterior angular momentum and directly maximizes $W$. A separately coded high-precision solver uses circular energy derivatives but shares branch seeds. These are computational cross-checks, not independent peer review.
+
+The archived CSVs were inspected and their SHA-256 manifests verified; independent symbolic calculations reproduced the rank and higher-order coefficients, and a separate 250-digit Dymnikova calculation reproduced the tiny frequency shifts. Table~\ref{tab:validation} summarizes checked archived data. Errors are absolute except where scaled. No uniform continuum bound is inferred.
+\begin{table}[t]\caption{Archived validation results, recomputed from CSVs. The dense atlas includes 10,006 static, 20,006 refined static and 10,201 rotating rows.}\label{tab:validation}\begin{ruledtabular}\begin{tabular}{lr}Quantity&Value\\\hline Dense atlas failed rows&0\\ Max static cross-solver $\Delta K_{\rm n}$&$6.22\times10^{-8}$\\ Max static cross-solver $\Delta C_{\rm n}$&$1.19\times10^{-11}$\\ High-precision replication cases&21\\ Max replication discrepancy&$8.88\times10^{-15}$\\ Direct tensor checks&168\\ Max scaled tensor discrepancy&$2.08\times10^{-15}$\\ Nonlinear coordinate checks&21\\ Max gauge discrepancy&$3.28\times10^{-13}$\\ Pinned upstream comparisons&67\\\end{tabular}\end{ruledtabular}\end{table}
+\subsection{Corrected static signatures}
+The standard Simpson--Visser geometry has $R=\sqrt{r^2+u^2}$ and $A=1-2/R$ \cite{sv}. For $0\le u<2$, its ISCO areal radius is six, so $\KN=1$ exactly, contrary to the original lapse-only surrogate. Maximizing over $R\ge u$ gives
+\begin{equation}\CN=\begin{cases}1,&u\le3/2,\\4u^2\sqrt{2/u-1}/(3\sqrt3),&3/2<u<2.\end{cases}\end{equation}
+The surface gravity ratio is $\sqrt{1-u^2/4}$ and radial epicyclic ratio at areal radius eight is $\sqrt{1-u^2/64}$; epicyclic discrimination is known \cite{epi}. In contrast to exact equality, Dymnikova's correction at the reference ISCO contains $\exp(-108/u^2)$ and is beyond all polynomial orders near zero. At $u=1.1$ the independent high-precision calculation gives $\Delta\KN\simeq1.2291680\times10^{-34}$, not zero.
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/static_atlas.pdf}\caption{Corrected dense static fingerprints. Dymnikova appears vertical at plotted precision; Simpson--Visser has exact constant $K$.}\end{figure}
+\section{Discussion and conclusion}
+Additional observables can restore identifiability in a sufficiently restricted model class. They cannot distinguish the exact compact-core examples using the same eight descriptors. The results do not imply that every finite observation is uninformative, or that any of these profiles is a stable astrophysical object. The rotating stationary family and synthetic inference are separate experiments; finite Ritz spectra do not certify continuum maximality, and illustrative fractional frequency errors are not telescope sensitivity curves. The targeted literature audit identifies direct overlap and makes no priority claim. Full-text novelty assessment, independent scientific review, matter evolution, and calibrated observational inference remain open.
+\appendix
+\section{Metric definitions and reproducibility}
+In the reciprocal radial library $R=r$ except for Simpson--Visser. Lapses are
+\begin{align}
+A_{\rm H}&=1-2r^2/(r^3+2u^2),\\
+A_{\rm B}&=1-2r^2/(r^2+u^2)^{3/2},\\
+A_{\rm D}&=1-(2/r)[1-e^{-r^3/(2u^2)}],\\
+A_{\rm SV}&=1-2/\sqrt{r^2+u^2},\\
+A_{\rm RN}&=1-2/r+u^2/r^2 .
+\end{align}
+Extremal limits for Hayward and Bardeen are $4/(3\sqrt3)$; for Dymnikova $1.1379224118$; SV $2$; RN $1$. For Dymnikova the double-root conditions are $e^{-r^3/(2u^2)}=1-r/2$ and $u^2=3r^2(1-r/2)$. Ordinary scans exclude extremal endpoints. Deformation parameters are convention-dependent across models.
+
+The review bundle supplies historical data, independent archive/algebra audit, vector figures, source provenance, executable notebooks, claim ledger and reviewer briefs. Run the supplied audit script before using any results. Project: \url{https://github.com/SNagy3/BHCodex}. The original DOI is historical v1, not a DOI for this revision. No human independent review has occurred and no paper has been submitted.
+\begin{thebibliography}{99}
+\bibitem{cr} M. Christodoulou and C. Rovelli, Phys. Rev. D \textbf{91}, 064046 (2015), \href{https://doi.org/10.1103/PhysRevD.91.064046}{doi:10.1103/PhysRevD.91.064046}.
+\bibitem{lima} H. C. D. Lima Junior et al., Phys. Rev. D \textbf{103}, 084040 (2021), \href{https://doi.org/10.1103/PhysRevD.103.084040}{DOI}.
+\bibitem{ovalle} J. Ovalle, Phys. Rev. D \textbf{109}, 104032 (2024), \href{https://doi.org/10.1103/PhysRevD.109.104032}{DOI}.
+\bibitem{casadio} R. Casadio, A. Kamenshchik, and J. Ovalle, Phys. Rev. D \textbf{111}, 064036 (2025), \href{https://doi.org/10.1103/PhysRevD.111.064036}{DOI}.
+\bibitem{zaslavskii} O. B. Zaslavskii, Phys. Lett. B \textbf{875}, 140366 (2026), \href{https://arxiv.org/abs/2509.00899v3}{arXiv:2509.00899v3}.
+\bibitem{sv} A. Simpson and M. Visser, JCAP \textbf{02}, 042 (2019), \href{https://doi.org/10.1088/1475-7516/2019/02/042}{DOI}.
+\bibitem{epi} Z. Stuchl\'ik and J. Vrba, Universe \textbf{7}, 279 (2021), \href{https://doi.org/10.3390/universe7080279}{DOI}.
+\bibitem{inner} R. Carballo-Rubio et al., JHEP \textbf{09}, 118 (2022), \href{https://doi.org/10.1007/JHEP09(2022)118}{DOI}.
+\bibitem{semi} Semiclassical instability of inner-extremal regular black holes, Phys. Rev. D \textbf{107}, 125023 (2023), \href{https://doi.org/10.1103/PhysRevD.107.125023}{DOI}.
+\bibitem{semi2026} R. Carballo-Rubio et al., Phys. Rev. D (2026), \href{https://doi.org/10.1103/6jvv-wyyy}{DOI}; \href{https://arxiv.org/abs/2607.03916}{arXiv:2607.03916}.
+\bibitem{bhcodex} S. Nagy, BHCodex, historical v1 release (2026), \href{https://doi.org/10.5281/zenodo.19152410}{Zenodo}.
+\end{thebibliography}
+\end{document}

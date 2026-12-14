@@ -1,0 +1,18 @@
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath,graphicx,booktabs,hyperref}
+\begin{document}
+\title{BHCodex III: Synthetic geometric model discrimination and identifiability}
+\author{Stephen L. Nagy}\affiliation{Independent research, Cleveland, Ohio, USA}\date{December 14, 2026 (RC1 companion research note)}
+\begin{abstract}We examine geometric model recovery under idealized Gaussian error using a finite model library. Held-out model rejection reveals limitations of inference outside the candidate family. All experiments are synthetic; no calibrated astronomical likelihood or observational detection is claimed.\end{abstract}\maketitle
+\section{Method}
+For discrete fingerprints $F_i$, prior masses $\pi_i$, covariance $\Sigma$ and synthetic datum $y$, use
+\begin{equation}w_i=\frac{\pi_i e^{-(y-F_i)^T\Sigma^{-1}(y-F_i)/2}}{\sum_j\pi_j e^{-(y-F_j)^T\Sigma^{-1}(y-F_j)/2}}.\end{equation}
+The archived Alpha.3 experiment uses equal prior mass per model, uniformly weighted listed knots within each model, additive normalized Gaussian standard deviation 0.01, fixed seed and 200 draws per subset. This is an on-grid experiment. Parameter coverage is conditional on the true model and is not marginalized over model uncertainty.
+\begin{table}[b]\caption{Archived synthetic recovery (200 draws per subset).}\begin{ruledtabular}\begin{tabular}{lrr}Subset&Correct model&Coverage\\\hline Original pair&0.515&0.810\\ Six exterior quantities&0.660&0.910\\ All eight&0.685&0.770\\\end{tabular}\end{ruledtabular}\end{table}
+\section{Held-out geometry}
+For each omitted model and subset, Alpha.4 calibrates the 95th percentile of the minimum Mahalanobis residual from 500 in-library draws; then evaluates 200 held-out and 200 in-library draws. Across six models and three subsets there are 7200 evaluation draws. This is an empirical rejection diagnostic, not a universal chi-square test. The RC1 audit independently recomputes all summary rates from the archived raw rows. All-eight held-out rejection ranges from 4.5\% for Schwarzschild to 72.5\% for Simpson--Visser; high posterior mass does not establish that the correct model was included.\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/held_out.pdf}\caption{Rejection rates for omitted models. Specific to the declared library, error and calibration experiment.}\end{figure}
+\section{Information and physical interpretation}
+The local Fisher matrix $J^T\Sigma^{-1}J$ is singular on response-kernel directions. Subset optimization uses an explicitly column-normalized basis and identity prior precision; regularized log-determinant gain is prior dependent. It is not an instrument-independent ranking of measurements. Hypothetical fractional ISCO-frequency precision thresholds are not EHT or LISA sensitivities. Real inference requires a forward model for emission or waveforms, mass, spin, inclination, calibration, selection and other nuisance parameters. Interior volume is not a direct telescope observable.
+\section{Conclusion}
+Additional descriptors improve correct model recovery in this experiment but do not uniformly improve parameter coverage or out-of-family rejection. The exact non-injectivity example in BHCodex I cannot be resolved by measuring the same eight descriptors more precisely. Future observational claims require separately validated likelihoods and model assumptions.
+\end{document}
