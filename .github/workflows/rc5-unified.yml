@@ -1,0 +1,44 @@
+name: RC5 three-repository consistency
+on:
+  push:
+    branches: ['research/rc5-unified']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: a4f4ce2e7fe0aafd0c0bc2995a786fa86cce14c1
+          path: _bhr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: 70bf72695459da60927122e38c6268f3a512844e
+          path: _vig
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "a4f4ce2e7fe0aafd0c0bc2995a786fa86cce14c1"
+          test "$(git -C _vig rev-parse HEAD)" = "70bf72695459da60927122e38c6268f3a512844e"
+          python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: python -m pytest -q
+      - run: cd _bhr && python -m pytest -q
+      - run: cd _vig && python -m pytest -q
+      - run: python -m bhcodex.rc5 --output rc5_artifacts --bhr-root _bhr
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhcodex-rc5-consistency
+          path: rc5_artifacts/
