@@ -1,0 +1,78 @@
+name: Publish BHCodex RC7 review checkpoint
+on:
+  push:
+    branches: ['research/usrf-beta1']
+    paths: ['.github/workflows/publish-review-prerelease.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 15a122718f2bbc53f8bf9a7865d411907dfd257f
+          path: _bhr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: 2f9a5535b396dd999e4300e4b396e5000da9eb2f
+          path: _vig
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "15a122718f2bbc53f8bf9a7865d411907dfd257f"
+          test "$(git -C _vig rev-parse HEAD)" = "2f9a5535b396dd999e4300e4b396e5000da9eb2f"
+          mkdir -p evidence
+          set -o pipefail
+          python -m pytest -q | tee evidence/bhcodex-tests.txt
+          (cd _bhr && python -m pytest -q) | tee evidence/bhruler-tests.txt
+          (cd _vig && python -m pytest -q) | tee evidence/vig-tests.txt
+          python -m bhcodex.rc5 --output evidence/rc5 --bhr-root _bhr
+          python -m bhcodex.beta_atlas --output evidence/beta
+          python -m bhcodex.nuisance_atlas --output evidence/nuisance
+          python -m bhcodex.robust_atlas --output evidence/robust
+          python -m pip freeze > evidence/environment.txt
+          git rev-parse HEAD > evidence/bhcodex-commit.txt
+          git -C _bhr rev-parse HEAD > evidence/bhruler-commit.txt
+          git -C _vig rev-parse HEAD > evidence/vig-commit.txt
+          cp docs/PRERELEASE.md evidence/
+          (cd evidence && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+          zip -qr bhcodex-v2.0.0-rc.7-evidence.zip evidence
+          sha256sum bhcodex-v2.0.0-rc.7-evidence.zip > bhcodex-v2.0.0-rc.7-evidence.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            bhcodex-v2.0.0-rc.7-evidence.zip
+            bhcodex-v2.0.0-rc.7-evidence.zip.sha256
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c bhcodex-v2.0.0-rc.7-evidence.zip.sha256
+          if gh release view 'v2.0.0-rc.7' >/dev/null 2>&1; then exit 1; fi
+          gh release create 'v2.0.0-rc.7' bhcodex-v2.0.0-rc.7-evidence.zip bhcodex-v2.0.0-rc.7-evidence.zip.sha256 --target "$GITHUB_SHA" --title 'BHCodex RC7' --notes-file docs/PRERELEASE.md --prerelease --latest=false

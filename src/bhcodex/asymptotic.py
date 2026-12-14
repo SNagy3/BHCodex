@@ -6,7 +6,7 @@ import math
 import numpy as np
 from .response import NAMES
 from .multidimensional import vector
-VIG_COMMIT="83722eab6aec853b4a60f9f10478dd3b2d24c9ca"
+VIG_COMMIT="2f9a5535b396dd999e4300e4b396e5000da9eb2f"
 EXTRA=("R_star_norm","log_coefficient_norm","deficit_exponent","power_amplitude","finite_offset_norm")
 EXTENDED_NAMES=NAMES+EXTRA
 
