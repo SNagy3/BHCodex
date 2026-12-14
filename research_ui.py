@@ -18,7 +18,7 @@ from bhcodex.observables import sv_exact
 ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title="BHCodex Observatory",layout="wide")
 st.title("BHCodex Observatory")
-st.caption("RC2 | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
+st.caption("RC3 development | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
 panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Scientific documentation"])
 
 def table(df,name):
@@ -35,6 +35,14 @@ try:
         table(pd.DataFrame({"Quantity":list(result),"Value":[str(v) for v in result.values()]}),"geometry")
         st.subheader("Normalized geometric fingerprint")
         table(pd.DataFrame({"Observable":NAMES,"Normalized value":vector(model,p)}),"fingerprint")
+        st.subheader("VIG asymptotic descriptors")
+        try:
+            from bhcodex.asymptotic import extended,EXTRA
+            x=extended(model,p)
+            table(pd.DataFrame({"Descriptor":EXTRA,"Value":[str(x[k]) for k in EXTRA]}),"asymptotic")
+            st.caption("Restricted outer turning branch; None denotes inapplicable. Install pinned VIG source for this optional panel.")
+        except ImportError:
+            st.info("Install pinned VIG Alpha.2 to enable asymptotic descriptors.")
     elif panel=="Fingerprint atlas":
         models=st.multiselect("Models",list(MODELS),default=["hayward","bardeen","simpson_visser"])
         n=st.slider("Samples per family",11,101,21,step=10)
