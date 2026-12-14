@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/VIG-Framework
-          ref: cbf20d9036a99d35d6fe26d668a5d726c4c47868
+          ref: f4aa44367b7160d5efd457da0b6e969d6d7151f5
           path: _vig
           persist-credentials: false
       - uses: actions/setup-python@v5

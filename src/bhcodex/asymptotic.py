@@ -1,4 +1,4 @@
-"""Optional VIG Alpha.2 integration; install the pinned sibling source.
+"""Optional VIG Alpha.3 integration; install the pinned sibling source.
 The original eight-dimensional API is unchanged. Nullable amplitudes must
 not be imputed as zero. Only the declared outer turning-family prescription.
 """
@@ -6,7 +6,7 @@ import math
 import numpy as np
 from .response import NAMES
 from .multidimensional import vector
-VIG_COMMIT="807f3b2464ff81c73a95d88cf1844af3dfd18a0e"
+VIG_COMMIT="f4aa44367b7160d5efd457da0b6e969d6d7151f5"
 EXTRA=("R_star_norm","log_coefficient_norm","deficit_exponent","power_amplitude","finite_offset_norm")
 EXTENDED_NAMES=NAMES+EXTRA
 
