@@ -61,3 +61,27 @@ def posterior(model,obs,cov,n=41):
     z=np.linalg.solve(np.linalg.cholesky(cov),(pred-obs).T).T
     lp=-.5*np.sum(z*z,axis=1);weights=np.exp(lp-logsumexp(lp))
     return th,weights,float(logsumexp(lp)-math.log(len(lp)))
+
+def profile_information(model,theta,cov):
+    """Whitened local q sensitivity after profiling out log mass.
+    A value times the q-range much below one is weak resolution at the assumed noise scale.
+    This diagnostic is local, not a theorem of global identifiability."""
+    J=np.linalg.solve(np.linalg.cholesky(cov),jacobian(model,theta))
+    m,q=J.T
+    projected=q-m*np.dot(m,q)/np.dot(m,m)
+    from bhruler3.geometry import CAPS
+    sensitivity=float(np.linalg.norm(projected))
+    return dict(profile_sensitivity=sensitivity,range_snr=sensitivity*CAPS[model]**2,
+                numerical_recovery_gate=bool(sensitivity>1e-2))
+def profile_curve(model,obs,cov,n=101):
+    """Exact conditional optimum in log mass for each q, with mass bounds.
+    Log-signatures are affine in log M. Returns a diagnostic profile, not posterior."""
+    from bhruler3.geometry import CAPS
+    L=np.linalg.cholesky(cov);direction=np.linalg.solve(L,np.array([-1.,-1.,1.,0.]))
+    rows=[]
+    for q in np.linspace(0,.999*CAPS[model]**2,n):
+        d=np.linalg.solve(L,log_signature(model,[0.,q])-obs)
+        lm=float(np.clip(-np.dot(d,direction)/np.dot(direction,direction),math.log(3),math.log(30)))
+        r=d+lm*direction
+        rows.append(dict(q=float(q),mass=math.exp(lm),chi2=float(r@r)))
+    return rows

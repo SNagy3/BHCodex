@@ -20,3 +20,18 @@ def test_posterior():
     y=log_signature("hayward",[math.log(10),.25])
     t,w,e=posterior("hayward",y,np.eye(4)*.01**2,9)
     assert len(w)==81 and w.sum()==pytest.approx(1)
+
+def test_exterior_weak_resolution():
+    from bhruler3.geometry import CAPS
+    q=(.6*CAPS["dymnikova"])**2;t=[math.log(10),q];C=np.eye(4)*.01**2
+    info=profile_information("dymnikova",t,C)
+    assert info["range_snr"]<.01
+    assert not info["numerical_recovery_gate"]
+    y=log_signature("dymnikova",t)
+    f=fit("dymnikova",y,C)
+    assert f["chi2"]<1e-6
+    # Parameter recovery is deliberately NOT a requirement here.
+def test_profile_mass():
+    y=log_signature("hayward",[math.log(10),.25])
+    p=profile_curve("hayward",y,np.eye(4)*.01**2)
+    assert min(r["chi2"] for r in p)<.1
