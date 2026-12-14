@@ -17,26 +17,32 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/BHRuler
-          ref: a4f4ce2e7fe0aafd0c0bc2995a786fa86cce14c1
+          ref: 02062dfeedc02ef86ea1608bef957cd9f4798d3a
           path: _bhr
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SNagy3/VIG-Framework
-          ref: 70bf72695459da60927122e38c6268f3a512844e
+          ref: fc5db5472798ef1af6fc37e57492390b5d792b57
           path: _vig
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          test "$(git -C _bhr rev-parse HEAD)" = "a4f4ce2e7fe0aafd0c0bc2995a786fa86cce14c1"
-          test "$(git -C _vig rev-parse HEAD)" = "70bf72695459da60927122e38c6268f3a512844e"
+          test "$(git -C _bhr rev-parse HEAD)" = "02062dfeedc02ef86ea1608bef957cd9f4798d3a"
+          test "$(git -C _vig rev-parse HEAD)" = "fc5db5472798ef1af6fc37e57492390b5d792b57"
           python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
       - run: python -m pytest -q
       - run: cd _bhr && python -m pytest -q
       - run: cd _vig && python -m pytest -q
       - run: python -m bhcodex.rc5 --output rc5_artifacts --bhr-root _bhr
+      - run: |
+          python -m pip freeze > rc5_artifacts/environment.lock.txt
+          git rev-parse HEAD > rc5_artifacts/bhcodex_commit.txt
+          git -C _bhr rev-parse HEAD > rc5_artifacts/bhruler_commit.txt
+          git -C _vig rev-parse HEAD > rc5_artifacts/vig_commit.txt
+          cd rc5_artifacts && sha256sum environment.lock.txt bhcodex_commit.txt bhruler_commit.txt vig_commit.txt >> sha256.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
