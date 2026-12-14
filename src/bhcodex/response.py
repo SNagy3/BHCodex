@@ -54,7 +54,8 @@ def response(h,p=0,q=0):
 
 def response_matrix(basis):
     """Columns are declared (h,p,q) basis functions; no implicit scaling."""
-    return sp.Matrix([[response(*b)[key] for b in basis] for key in NAMES])
+    columns=[response(*b) for b in basis]
+    return sp.Matrix([[c[key] for c in columns] for key in NAMES])
 
 def kernel_report(basis,indices=None,covariance=None):
     from .inference import identifiability

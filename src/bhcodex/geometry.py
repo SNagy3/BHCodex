@@ -62,9 +62,29 @@ def crossings(fn,grid):
 def horizons(metric,p):
     if metric.name=="Schwarzschild" and p!=0: raise ValueError("Schwarzschild has no deformation")
     if p==0: return [2.]
-    roots=crossings(lambda x:metric.lapse(x,p),np.geomspace(1e-8,10,1600))
-    if not roots: raise ValueError("no resolved positive-radius horizon; refine grid")
-    return roots
+    # Bracket the two horizons around the analytic minimum of each lapse.
+    if metric.name=="Simpson–Visser":return [np.sqrt((2-p)*(2+p))]
+    if metric.name=="Reissner–Nordström":
+        s=np.sqrt((1-p)*(1+p))
+        return [p*p/(1+s),1+s]
+    if metric.name=="Hayward":
+        xmin=(4*p*p)**(1/3)
+    elif metric.name=="Bardeen":
+        xmin=np.sqrt(2)*p
+    elif metric.name=="Dymnikova":
+        z=brentq(lambda z:np.expm1(z)-3*z,1,3)
+        xmin=(2*p*p*z)**(1/3)
+    else:
+        roots=crossings(lambda x:metric.lapse(x,p),np.geomspace(1e-8,10,1600))
+        if not roots:raise ValueError("no resolved horizon")
+        return roots
+    def f(x):
+        if x==0:return 1.
+        if metric.name=="Dymnikova":
+            return 1+2*np.expm1(-x**3/(2*p*p))/x
+        return metric.lapse(x,p)
+    if f(xmin)>=0:raise ValueError("horizon minimum not negative; precision limit")
+    return [brentq(f,0,xmin,xtol=1e-14),brentq(f,xmin,3,xtol=1e-14)]
 
 def exterior(metric,p):
     rh=horizons(metric,p)[-1]
