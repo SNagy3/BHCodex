@@ -1,0 +1,9 @@
+claim_id,subject,status,evidence,scope
+C-001,Power-law slope theorem,derived,docs/SCIENTIFIC_CORRECTIONS.md,areal gauge and persistent extrema
+C-002,Gauge-aware geometric response,provisional,src/bhcodex/response.py,fixed mass and time normalization
+C-003,Simpson-Visser joint degeneracy,derived_restricted,docs/ALPHA2_RESEARCH.md,constant-radius volume functional
+C-004,Dymnikova nonzero frequency shift,numerical,src/bhcodex/precision.py,arbitrary precision outer branch
+C-005,Higher-order fingerprint coefficients,provisional,src/bhcodex/higher_order.py,nonzero first exterior derivative
+C-006,Rotating stationary volume,experimental,src/bhcodex/euler_lagrange.py,not global maximality
+C-007,Identifiability,experimental,src/bhcodex/observatory.py,finite library and synthetic noise
+C-008,Observational constraints,not_established,none,no calibrated likelihoods
