@@ -2,7 +2,7 @@ name: RC2 fresh and independent replication
 on:
   push:
     branches: ['research/v2-foundations']
-    paths: ['Research/RC2/**','.github/workflows/rc2-replication.yml']
+    paths: ['Research/RC2/cleanroom.py','.github/workflows/rc2-replication.yml']
   workflow_dispatch:
 permissions:
   contents: read
