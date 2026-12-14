@@ -4,7 +4,7 @@ C-parametrized classical data, not measured black hole volume.
 import math
 import numpy as np
 import sympy as sp
-VIG_INVERSE_COMMIT="c018be076a399b3a5e695a4c5faba198523d91c0"
+VIG_INVERSE_COMMIT="2f9a5535b396dd999e4300e4b396e5000da9eb2f"
 def curve(model,u,z):
     from vig.inverse import forward
     from vig.geometry import critical

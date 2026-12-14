@@ -1,0 +1,45 @@
+name: USRF Beta foundation three-project validation
+on:
+  push:
+    branches: ['research/usrf-beta1']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 15a122718f2bbc53f8bf9a7865d411907dfd257f
+          path: _bhr
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: 2f9a5535b396dd999e4300e4b396e5000da9eb2f
+          path: _vig
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "15a122718f2bbc53f8bf9a7865d411907dfd257f"
+          test "$(git -C _vig rev-parse HEAD)" = "2f9a5535b396dd999e4300e4b396e5000da9eb2f"
+          python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: python -m pytest -q
+      - run: cd _bhr && python -m pytest -q
+      - run: cd _vig && python -m pytest -q
+      - run: python -m bhcodex.beta_atlas --output beta-evidence
+      - run: python -m bhcodex.nuisance_atlas --output nuisance-evidence
+      - run: python -m bhcodex.robust_atlas --output robust-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usrf-beta-evidence
+          path: |
+            beta-evidence/
+            nuisance-evidence/
+            robust-evidence/

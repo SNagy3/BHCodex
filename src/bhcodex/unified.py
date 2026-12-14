@@ -9,8 +9,8 @@ from .integration import physical_scales,bhruler_export,vig_export
 from .kerr import solve as kerr_solve
 from .rotating import candidate_volume,extremal_u
 from .euler_lagrange import solve_stationary
-BHR_COMMIT="93f42b00c32e4e702676f195313e9349cd99fdfb"
-VIG_COMMIT="c018be076a399b3a5e695a4c5faba198523d91c0"
+BHR_COMMIT="15a122718f2bbc53f8bf9a7865d411907dfd257f"
+VIG_COMMIT="2f9a5535b396dd999e4300e4b396e5000da9eb2f"
 @lru_cache(None)
 def bhr_extras(model):
     from bhruler3.geometry import expressions,r,u
