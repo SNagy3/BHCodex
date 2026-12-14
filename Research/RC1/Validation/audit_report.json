@@ -1,0 +1,86 @@
+{
+  "verified_archives": 4,
+  "verified_files": 52,
+  "atlas_rows": [
+    10006,
+    20006,
+    10201
+  ],
+  "cross_solver": {
+    "rows": 506,
+    "maxima": {
+      "delta_K": 6.221639203829454e-08,
+      "delta_C": 1.1855905146518351e-11
+    }
+  },
+  "replication": {
+    "rows": 21,
+    "maxima": {
+      "delta_K": 8.881784197001252e-15,
+      "delta_C": 1.2628786905111156e-15
+    }
+  },
+  "upstream": {
+    "rows": 67,
+    "maxima": {
+      "delta_K": 1.734723475976807e-18,
+      "delta_C": 1.054711873393899e-15
+    }
+  },
+  "tensor": {
+    "rows": 168,
+    "maxima": {
+      "stress_error": 1.1950755208345848e-15,
+      "curvature_error": 2.081769038931478e-15
+    }
+  },
+  "gauge": {
+    "rows": 21,
+    "maxima": {
+      "ricci_error": 3.280328044039223e-13,
+      "curvature_error": 5.783463458557341e-16
+    }
+  },
+  "rank": 8,
+  "nullity": 4,
+  "core_certificate": {
+    "rho": "-315*(x - 1)**3*(x + 1)**3/(64*pi*b**3)",
+    "rho_plus_pt": "945*x**2*(x - 1)**2*(x + 1)**2/(64*pi*b**3)",
+    "rho_minus_pt": "-315*(x - 1)**2*(x + 1)**2*(5*x**2 - 2)/(64*pi*b**3)",
+    "central_curvature_coefficient": "33075/8"
+  },
+  "rotation": {
+    "rows": 441,
+    "max_gain": 0.000147378182978386,
+    "largest_ritz": -21.14922845311298,
+    "mode_change": 6.302514066192089e-11,
+    "positive_ritz_rows": 0
+  },
+  "core": {
+    "original_NEC_min": 0.0,
+    "triple_NEC_min": -1218.8390431160326,
+    "max_W_error": 4.440892098500626e-16
+  },
+  "synthetic": [
+    {
+      "observables": "K_norm,C_norm",
+      "correct": 0.515,
+      "covered": 0.81,
+      "true_model_probability": 0.4772852661971741
+    },
+    {
+      "observables": "K_norm,C_norm,shadow_norm,eta_norm,area_norm,kappa_norm,radial_epicyclic_norm_R8,kretschmann_norm_R8",
+      "correct": 0.685,
+      "covered": 0.77,
+      "true_model_probability": 0.630299855451064
+    },
+    {
+      "observables": "K_norm,shadow_norm,eta_norm,area_norm,radial_epicyclic_norm_R8,kretschmann_norm_R8",
+      "correct": 0.66,
+      "covered": 0.91,
+      "true_model_probability": 0.5624086699716989
+    }
+  ],
+  "held_out_rows": 7200,
+  "scope": "Internal archive and algebra audit; not external peer review or full pipeline re-execution."
+}

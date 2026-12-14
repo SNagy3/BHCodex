@@ -1,0 +1,32 @@
+name: Alpha.3 geometric response experiments
+on:
+  push:
+    branches: ['research/v2-foundations']
+    paths:
+      - 'src/bhcodex/alpha3.py'
+      - 'src/bhcodex/response.py'
+      - 'src/bhcodex/euler_lagrange.py'
+      - 'src/bhcodex/multidimensional.py'
+      - 'src/bhcodex/geometry.py'
+      - '.github/workflows/research-alpha3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: python -m bhcodex.alpha3 --output alpha3_artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhcodex-alpha3-experiments
+          path: alpha3_artifacts/
+          if-no-files-found: warn

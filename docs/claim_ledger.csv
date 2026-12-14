@@ -1,0 +1,23 @@
+claim_id,subject,status,evidence,scope
+C-001,Power-law slope theorem,derived,docs/SCIENTIFIC_CORRECTIONS.md,areal gauge and persistent extrema
+C-002,Gauge-aware geometric response,provisional,src/bhcodex/response.py,fixed mass and time normalization
+C-003,Simpson-Visser joint degeneracy,derived_restricted,docs/ALPHA2_RESEARCH.md,constant-radius volume functional
+C-004,Dymnikova nonzero frequency shift,numerical,src/bhcodex/precision.py,arbitrary precision outer branch
+C-005,Higher-order fingerprint coefficients,provisional,src/bhcodex/higher_order.py,nonzero first exterior derivative
+C-006,Rotating stationary volume,experimental,src/bhcodex/euler_lagrange.py,not global maximality
+C-007,Identifiability,experimental,src/bhcodex/observatory.py,finite library and synthetic noise
+C-008,Observational constraints,not_established,none,no calibrated likelihoods
+C-009,Exact regular-core fingerprint degeneracy,derived_restricted,docs/EXACT_NONUNIQUENESS.md,static selected observables and constant-radius volume
+C-010,Regular-core effective NEC and WEC,derived,src/bhcodex/nonuniqueness.py,no dynamical matter or stability claim
+C-011,Rotating stationary second variation,experimental,src/bhcodex/rotating_surface.py,finite even trial modes
+C-012,Fisher observable selection,experimental,src/bhcodex/information.py,declared basis covariance and prior
+C-013,Held-out synthetic recovery,experimental,src/bhcodex/ood.py,finite candidate library
+C-014,Compact support DEC obstruction,derived,docs/BETA1_THEOREMS.md,nonnegative differentiable density with pr=-rho
+C-015,Triple inner horizon fingerprint degeneracy,derived_restricted_NEC_WEC_violation,src/bhcodex/horizon_audit.py,static cubic zero and restricted volume not stability
+C-016,Axisymmetric second variation spectrum,experimental,src/bhcodex/spectral.py,finite Galerkin approximations only
+C-017,Independent coordinate tensor consistency,numerical,src/bhcodex/tensor_audit.py,sampled coordinate charts away from horizons
+C-018,Independent radial-function exact fingerprint degeneracy,derived_restricted,docs/RC2_THEOREMS.md,normalized spherical structure and restricted volume
+C-019,Trapped smooth vacuum-matching DEC obstruction,derived_prior_art_application,docs/RC2_THEOREMS.md,regular diagonal areal trapped interval and conservation
+C-020,Stationary small-spin local coercivity,derived_provisional,docs/RC2_THEOREMS.md,implicit function theorem near Schwarzschild; neighborhood unquantified
+C-021,Published Kerr small-spin benchmark,derived_replicated,tests/test_rc2.py,arXiv:2404.15140v2
+C-022,Independent static and rotating numerical replication,numerical,Research/RC2/cleanroom.py,36 static and 25 rotating cases

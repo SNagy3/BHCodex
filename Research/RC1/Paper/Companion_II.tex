@@ -1,0 +1,28 @@
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath,graphicx,hyperref}
+\begin{document}
+\title{BHCodex II: Stationary Kerr--Hayward interior fingerprints and finite-mode stability}
+\author{Stephen L. Nagy}\affiliation{Independent research, Cleveland, Ohio, USA}\date{December 14, 2026 (RC1 companion research note)}
+\begin{abstract}We study a restricted stationary axisymmetric hypersurface family in a Kerr-like radial Hayward mass model. We compare its exterior--interior fingerprints with the constant-radius candidate and test finite Galerkin second variations. No global maximality, dynamical stability or observational claim is made.\end{abstract}\maketitle
+\section{Geometry and variational problem}
+Set $G=c=M=1$, $m=r^3/(r^3+2u^2)$, $\Delta=r^2-2mr+a^2$, $\Sigma=r^2+a^2\cos^2\theta$. The induced determinant for a stationary axisymmetric surface $r=r(\theta)$ gives the volume rate
+\begin{equation}V=2\pi\int_0^\pi \sin\theta\sqrt{\Sigma(-\Delta-r_\theta^2)}\,d\theta.\end{equation}
+The spacelike domain requires $-\Delta-r_\theta^2>0$. For constant radius the integral is
+\begin{equation}V_c=2\pi\sqrt{-\Delta}\left[\sqrt{r^2+a^2}+\frac{r^2}{a}\operatorname{asinh}(a/r)\right],\end{equation}
+with angular factor $2r$ in the zero-spin limit. This is a restricted stationary family, distinct from the full covariant horizon-anchored volume problem \cite{cr,maurya}.
+
+Let $x=\cos\theta$, $S=r^2+a^2x^2$, $t=1-x^2$, $q=dr/dx$ and $W=-\Delta-tq^2$. For $\ell=\sqrt{SW}$, the Euler--Lagrange equation is
+\begin{equation}\frac{d}{dx}\left(-\frac{tSq}{\sqrt{SW}}\right)=\frac{2rW-S\Delta_r}{2\sqrt{SW}}.\end{equation}
+Equatorial symmetry gives $q(0)=0$. Smooth pole regularity gives $q(1)=[2r(-\Delta)-S\Delta_r]/(4S)$. The implemented boundary-value solver uses a finite pole cutoff and monitors the residual and sampled spacelike margin. The prograde exterior frequency is $\Omega=\sqrt{(m-rm')/r^3}/[1+a\sqrt{(m-rm')/r^3}]$; the physical ISCO is selected from the exterior circular-energy branch. Extremality is found by maximizing $r^4/(r^2+a^2)-r^3/2$ for $u^2$.
+\section{Second variation}
+Set $Z=SW$. For $i,j\in\{r,q\}$, $\ell_{ij}=Z_{ij}/(2\sqrt Z)-Z_i Z_j/(4Z^{3/2})$. Hence
+\begin{multline}\delta^2 V=2\pi\int_{-1}^{1}\big[\ell_{rr}\psi^2+2\ell_{rq}\psi\psi'\\+\ell_{qq}(\psi')^2\big]dx.\end{multline}
+At the Schwarzschild stationary radius $3/2$ this is $-2\pi\sqrt3\int_{-1}^1[2\psi^2+(1-x^2)(\psi')^2]dx$. With the $L^2(dx)$ inner product, the Legendre modes give exact eigenvalues $-2\pi\sqrt3[2+l(l+1)]$. For spinning cases the finite Galerkin generalized eigenproblem uses 8, 16 and 32 Legendre modes, including both parities. A negative largest Ritz value is not a rigorous upper bound on the infinite-dimensional spectrum.
+\section{Archived results}
+All 441 sampled stationary cases completed. The maximum sampled relative increase in stationary rate over the constant-radius rate is $1.47\times10^{-4}$. In the 35-case Galerkin audit, the largest 32-mode Ritz value is $-21.1492$ and the maximum 16-to-32-mode change is $6.30\times10^{-11}$. These values were recalculated from the archived CSVs in the RC1 audit; they are not a new full solver run.
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/rotating_surface.pdf}\caption{Joint fingerprints from the archived stationary grid. Color denotes spin.}\end{figure}
+\begin{figure}[t]\includegraphics[width=\columnwidth]{../Figures/spectral.pdf}\caption{Largest sampled finite Ritz eigenvalue. Negative values support, but do not prove, local maximality.}\end{figure}
+\section{Open gates}
+Obtain rigorous spectral bounds, pole error estimates, independent published Kerr benchmarks and explicit horizon-anchored boundary data. The model is a chosen radial mass-function metric; no matter theory or global regularity assertion follows. See the main manuscript and reproducibility bundle for evidence and source provenance.
+\begin{thebibliography}{9}\bibitem{cr} M. Christodoulou and C. Rovelli, Phys. Rev. D \textbf{91}, 064046 (2015).\bibitem{maurya} S. Maurya, S. Gutti, and R. Nigam, Phys. Rev. D \textbf{109}, 124061 (2024), \href{https://doi.org/10.1103/PhysRevD.109.124061}{DOI}.\end{thebibliography}
+\end{document}

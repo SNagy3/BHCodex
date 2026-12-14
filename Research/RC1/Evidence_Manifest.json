@@ -1,0 +1,185 @@
+{
+  "version": "2.0-RC1-review",
+  "status": "not externally reviewed",
+  "historical_sources": {
+    "alpha2": {
+      "commit": "400092e7ff4ddb1aebc3a96d03d2a3a2db6179a7",
+      "run": 49280662543,
+      "artifact_id": 16747699798
+    },
+    "alpha3": {
+      "commit": "eb54af95ea9d9ce0056c34e4cf7650576b462ff2",
+      "run": 49283756917,
+      "artifact_id": 16749651903
+    },
+    "alpha4": {
+      "commit": "eb54af95ea9d9ce0056c34e4cf7650576b462ff2",
+      "run": 49283757281,
+      "artifact_id": 16750310882
+    },
+    "beta1": {
+      "commit": "1576b1a094f41b71d3f3ea3780abc6f63050cea7",
+      "run": 49285637786,
+      "artifact_id": 16750038203
+    }
+  },
+  "claims": [
+    {
+      "id": "C-001",
+      "claim": "Fixed-mass power-law slope",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "alpha2/higher_order.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-002",
+      "claim": "Eight-observable linear response",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "alpha3/response_matrix.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-003",
+      "claim": "Simpson\u2013Visser restricted equality",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "alpha2/sv_exact.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-004",
+      "claim": "Dymnikova nonzero shift",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "Validation/independent_dymnikova.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-005",
+      "claim": "Second-order coefficients",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "Validation/independent_coefficients.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-006",
+      "claim": "Restricted stationary rotating solution",
+      "document": "Paper/Companion_II.tex",
+      "evidence": "alpha4/rotating_surface.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-007",
+      "claim": "Synthetic recovery",
+      "document": "Paper/Companion_III.tex",
+      "evidence": "alpha3/synthetic_summary.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-008",
+      "claim": "Calibrated observational constraints",
+      "document": "not established",
+      "evidence": "none",
+      "status": "not_established"
+    },
+    {
+      "id": "C-009",
+      "claim": "Exact compact-core fingerprint equality",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "alpha4/regular_core.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-010",
+      "claim": "Original core effective NEC/WEC",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "alpha4/regular_core.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-011",
+      "claim": "Finite-mode second variation",
+      "document": "Paper/Companion_II.tex",
+      "evidence": "alpha4/rotating_surface.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-012",
+      "claim": "Prior-dependent Fisher ranking",
+      "document": "Paper/Companion_III.tex",
+      "evidence": "alpha4/observable_subsets.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-013",
+      "claim": "Held-out inference",
+      "document": "Paper/Companion_III.tex",
+      "evidence": "alpha4/held_out_summary.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-014",
+      "claim": "Compact-support DEC obstruction",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "beta1/proof_certificate.json",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-015",
+      "claim": "Cubic inner zero with NEC/WEC violation",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "beta1/horizons.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-016",
+      "claim": "Finite Galerkin spectra",
+      "document": "Paper/Companion_II.tex",
+      "evidence": "beta1/spectral_convergence.csv",
+      "status": "internal_review_only"
+    },
+    {
+      "id": "C-017",
+      "claim": "Direct tensor consistency",
+      "document": "Paper/Manuscript.tex",
+      "evidence": "beta1/tensor_audit.csv",
+      "status": "internal_review_only"
+    }
+  ],
+  "figures": {
+    "core_objective": {
+      "script": "Source/audit.py",
+      "data": "alpha4/regular_core.csv"
+    },
+    "core_curvature": {
+      "script": "Source/audit.py",
+      "data": "alpha4/regular_core.csv"
+    },
+    "core_energy": {
+      "script": "Source/audit.py",
+      "data": "beta1/core_profiles.csv"
+    },
+    "static_atlas": {
+      "script": "Source/audit.py",
+      "data": "alpha2/static_atlas.csv"
+    },
+    "rotating_surface": {
+      "script": "Source/audit.py",
+      "data": "alpha4/rotating_surface.csv"
+    },
+    "spectral": {
+      "script": "Source/audit.py",
+      "data": "beta1/spectral_convergence.csv"
+    },
+    "held_out": {
+      "script": "Source/audit.py",
+      "data": "alpha4/held_out_summary.csv"
+    }
+  },
+  "rc1_source_snapshot": {
+    "commit": "23af725ba8278e3f2b59057916de16e3ebc9d6a5",
+    "workflow_run": 49289386995,
+    "artifact_id": 16752830991,
+    "archive": "Source/pinned_snapshot/BHCodex-source.zip",
+    "test_report": "Source/pinned_snapshot/test_report.txt",
+    "environment_lock": "Source/pinned_snapshot/environment.lock.txt"
+  }
+}

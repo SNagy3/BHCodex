@@ -1,0 +1,50 @@
+name: Beta.1 adversarial verification and artifact audit
+on:
+  push:
+    branches: ['research/v2-foundations']
+    paths:
+      - 'src/bhcodex/beta1.py'
+      - 'src/bhcodex/tensor_audit.py'
+      - 'src/bhcodex/spectral.py'
+      - 'src/bhcodex/horizon_audit.py'
+      - '.github/workflows/research-beta1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,ui]'
+      - run: python -m pytest -q
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhcodex-alpha2-research-artifacts
+          run-id: 49280662543
+          github-token: ${{ github.token }}
+          path: historical/alpha2
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhcodex-alpha3-experiments
+          run-id: 49283756917
+          github-token: ${{ github.token }}
+          path: historical/alpha3
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhcodex-alpha4-consolidation
+          run-id: 49283757281
+          github-token: ${{ github.token }}
+          path: historical/alpha4
+      - run: python -m bhcodex.beta1 --output beta1_artifacts --history historical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhcodex-beta1-review-artifacts
+          path: beta1_artifacts/
+          if-no-files-found: warn

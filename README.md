@@ -1,5 +1,45 @@
 # BHCodex
 
+## v2.0 RC2 research prerelease
+
+**Review candidate, not an independently reviewed release.** The original
+v1 manuscript, DOI and pipeline are preserved below for historical
+reproducibility. The v1 Simpson–Visser lapse-only surrogate and
+instrument-assignment precision forecasts are **not** the corrected v2
+physical results. See [scientific corrections](docs/SCIENTIFIC_CORRECTIONS.md)
+and [RC1 review manuscript](Research/RC1/Paper/Manuscript.pdf) and [RC2 addendum](Paper/RC2/Review_Addendum.tex).
+
+### Start the new research framework
+
+Requires Python 3.10+.
+
+```bash
+python -m pip install -e '.[dev,ui]'
+python -m pytest -q
+python -m bhcodex.beta1 --output beta1_artifacts
+streamlit run research_ui.py
+```
+
+- [RC2 release notes](docs/RELEASE_RC2.md)
+- [RC2 replication evidence](docs/RC2_REVIEW_STATUS.md)
+- [RC2 mathematical results](docs/RC2_THEOREMS.md)
+- [Beta.1 numerical results](docs/BETA1_RESULTS.md)
+- [Exact degeneracy and energy-condition proofs](docs/BETA1_THEOREMS.md)
+- [Literature comparison](docs/BETA1_LITERATURE.md)
+- [Independent review checklist](docs/INDEPENDENT_REVIEW.md)
+- [Interoperability standard](docs/INTEROPERABILITY_STANDARD.md)
+- [Observatory guide](docs/OBSERVATORY.md)
+
+The v2 work is isolated in the research branch and draft PR #1. No
+observational detection, dynamical stability, global maximality or
+scientific priority is claimed.
+
+---
+
+## Historical v1 README (preserved)
+
+**Historical material only:** the claims below are not the corrected RC2 results; see the scientific corrections linked above.
+
 **Fingerprint Classification of Regular Black Hole Models via the Joint Exterior–Interior ISCO Invariant and Kerr–Hayward Precision Forecasts**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19152410.svg)](https://doi.org/10.5281/zenodo.19152410)

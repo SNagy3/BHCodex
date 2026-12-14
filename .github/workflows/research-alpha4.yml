@@ -1,0 +1,30 @@
+name: Alpha.4 scientific consolidation
+on:
+  push:
+    branches: ['research/v2-foundations']
+    paths:
+      - 'src/bhcodex/alpha4.py'
+      - 'src/bhcodex/rotating_surface.py'
+      - 'src/bhcodex/nonuniqueness.py'
+      - '.github/workflows/research-alpha4.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: python -m bhcodex.alpha4 --output alpha4_artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhcodex-alpha4-consolidation
+          path: alpha4_artifacts/
+          if-no-files-found: warn

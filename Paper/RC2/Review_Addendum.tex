@@ -1,0 +1,81 @@
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\begin{document}
+\title{BHCodex RC2: Exact degeneracy beyond reciprocal metrics, vacuum matching and local variational stability}
+\author{Stephen L. Nagy}
+\affiliation{Independent research, Cleveland, Ohio, USA}
+\date{December 14, 2026 (internal review addendum)}
+\begin{abstract}
+We extend the selected eight-component geometric fingerprint analysis to independent radial metric functions, apply stress conservation to a strictly trapped vacuum match, and give a sufficient second-variation bound for stationary axisymmetric interior tubes. Independent numerical replication compares three orbit criteria and an alternative rotating variational discretization. We distinguish a local analytic result near Schwarzschild from sampled finite-spin evidence. No independent peer review, observational inference or global maximal-volume theorem is claimed.
+\end{abstract}
+\maketitle
+\section{Exact non-injectivity}
+Set $G=c=M=1$. In areal gauge use $ds^2=-A\,dt^2+B\,dr^2+r^2d\Omega^2$, with time normalized at infinity. Take a nonnegative compact density of total mass one with regular center and sufficiently differentiable match at $b<3/2$. Write $A_c=1-2m(r)/r$. For $r\ge b$ it is Schwarzschild. The restricted constant-radius tube volume rate is $C=4\pi\max_{A<0}r^2\sqrt{-A}$. Since $0\le m\le1$,
+\[
+-r^4A_c\le 2r^3-r^4\le27/16,
+\]
+with equality at $r=3/2$. All seven selected exterior descriptors are unchanged. Thus the joint eight-component map equals the Schwarzschild reference.
+Now keep $A=A_c$ and let $B=e^{2P}/A_c$ for any smooth $P$ supported strictly below $b$, away from lapse zeros and the center. The exterior and restricted tube objective remain unchanged. The Misner--Sharp mass $r(1-B^{-1})/2$ changes at fixed areal radius whenever $P$ is nonzero. This yields infinitely many distinct metric profiles modulo isometries preserving the spherical structure and normalization. Arbitrary $P$ need not satisfy energy conditions. Compact Schwarzschild-matched cores already occur in the literature \cite{zas,ovalle}; no new-core priority claim is made.
+\section{A trapped-region DEC obstruction}
+Suppose the diagonal spherical metric and conserved effective stress tensor are regular on a connected trapped interval, $A,B<0$, where $r$ is timelike. Define $\rho=-T^r{}_r$, $p_\parallel=T^t{}_t$, and $p_t=T^\theta{}_\theta$. Radial conservation gives
+\begin{equation}
+ \rho'=-\frac{A'}{2A}(\rho+p_\parallel)
+       -\frac2r(\rho+p_t).
+\end{equation}
+Under DEC, $\rho\ge0$, $|p_i|\le\rho$, so
+\begin{equation}
+ |\rho'|\le (|A'/A|+4/r)\rho .
+\end{equation}
+If $\rho(b)=0$ at a regular strictly trapped vacuum match, the coefficient is locally bounded, and Gronwall's inequality implies $\rho=0$ throughout the connected regular interval. DEC implies $T=0$. With a Schwarzschild match and no shell, vacuum Einstein evolution cannot depart from the Schwarzschild trapped branch at a regular positive radius. In particular, relaxing $B=1/A$ does not evade the obstruction under these hypotheses. This is a spherical application of the vacuum conservation theorem \cite{minguzzi}, not a new general conservation theorem. It excludes null matches, shells, non-diagonal matter, loss of areal gauge and violation of the hypotheses.
+\section{Restricted rotating second variation}
+For the radial Kerr--Hayward mass $m=r^3/(r^3+2u^2)$ let $\Delta=r^2-2mr+a^2$. Put $x=\cos\theta$, $S=r^2+a^2x^2$, $W=-\Delta-(1-x^2)q^2$, $q=dr/dx$, and $\ell=\sqrt{SW}$. The restricted functional is $V=2\pi\int_{-1}^1\ell\,dx$. At a stationary spacelike profile, set $A_2=\ell_{rr}$, $B_2=\ell_{rq}$ and $C_2=\ell_{qq}$. In the interior of the coordinate interval $C_2<0$. Completing the square gives
+\begin{multline}
+ \delta^2V=2\pi\int_{-1}^1
+ \left[C_2(\psi'+B_2\psi/C_2)^2\right.\\
+ \left.+(A_2-B_2^2/C_2)\psi^2\right]dx .
+\end{multline}
+A uniform upper bound $A_2-B_2^2/C_2\le-\gamma<0$ proves $\delta^2 V\le-2\pi\gamma\|\psi\|_{L^2(dx)}^2$. Point samples alone do not establish the bound.
+For spherical constant-radius solutions, $W_0=-r^2\Delta$, and the Hessian coefficient at a nondegenerate maximum is $W_0''/(2\sqrt{W_0})<0$; the gradient term is nonpositive. At Schwarzschild $r=3/2$ the exact eigenvalues are $-2\pi\sqrt3[2+l(l+1)]$.
+\subsection{Local branch at nonzero spin}
+On the unit sphere the axisymmetric functional has integrand $\sqrt{(r^2+a^2\cos^2\theta)(-\Delta-|\nabla r|^2)}$. On axisymmetric Holder spaces $C^{2,\alpha}$ and $C^{0,\alpha}$, $0<\alpha<1$, its Euler--Lagrange map is smooth near the Schwarzschild profile, where the spacelike margin is strictly positive. The profile linearization is $\sqrt3(\Delta_{S^2}-2)$, with $\Delta_{S^2}$ here denoting the unit-sphere Laplace operator. It is invertible, so the Banach implicit function theorem yields a unique nearby stationary branch for small $a^2,u^2$. The Hessian in the radial value and angular-gradient variables is strictly negative at Schwarzschild, with diagonal entries $-2\sqrt3$ and $-\sqrt3$. Uniform continuity on the sphere implies, on a smaller unquantified parameter neighborhood,
+\[
+ \delta^2 V\le-\frac{\sqrt3}{2}
+ \int_{S^2}(\psi^2+|\nabla\psi|^2)d\Omega .
+\]
+This is a local bound in the restricted family, not a high-spin or global maximality theorem.
+For Kerr, differentiating in $a^2$ gives
+\[
+ r=\frac32-\frac{a^2(13+\cos^2\theta)}{36}+O(a^4),
+\]
+recovering the published result of Maurya et al.~\cite{maurya}. The volume envelope derivative gives
+\[
+ C_{\rm n}=1-\frac{16a^2}{27}-\frac{32u^2}{27}
+ +O((a^2+u^2)^2).
+\]
+The $a^2$ term agrees with Kerr prior work; the $u^2$ term uses the specified radial Hayward mass. These are local expansions.
+\section{Numerical replication}
+A separate implementation without imports from the BHCodex solvers compares stationary circular energy, angular momentum and the effective-potential second derivative, and compares direct volume maximization with the archived stationary BVP. A piecewise-linear finite-element Hessian provides a separate discretization. Results from workflow commit \texttt{2b63f59}:
+\begin{table}[h]
+\begin{ruledtabular}
+\begin{tabular}{lr}
+Static cases (failed)&36 (0)\\
+Rotating cases (failed)&25 (0)\\
+Max static $\Delta K_{\rm n}$&$1.11\,10^{-14}$\\
+Max static $\Delta C_{\rm n}$&$9.99\,10^{-16}$\\
+Max rotating $\Delta C_{\rm n}$&$9.41\,10^{-10}$\\
+Largest sampled Schur complement&$-3.3681$\\
+Largest FE eigenvalue&$-21.2326$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+Agreement is not a uniform bound on parameter space. The three criteria share geometric identities, so they are alternative numerical expressions rather than independent physics. The fresh pipeline runs and their artifacts are recorded separately in the repository.
+\section{Interpretation}
+Numerical and observational indistinguishability depend on algorithms and likelihoods. Linear degeneracy is a kernel of a derivative; exact fingerprint equality is an equivalence relation for the declared map. Exterior isometry implies exterior descriptor equality, not arbitrary interior equality. Full isometry preserving the specified prescriptions implies fingerprint equality. The converses do not hold generally. This is not a strict total ordering.
+No scientist has yet reviewed these claims. External verification, complete prior-art review, rigorous high-spin bounds and calibrated observation models remain open.
+\begin{thebibliography}{9}
+\bibitem{minguzzi} E. Minguzzi, Gen. Relativ. Gravit. 47, 32 (2015), \href{https://doi.org/10.1007/s10714-015-1878-4}{DOI}.
+\bibitem{maurya} S. Maurya, S. Gutti and R. Nigam, Phys. Rev. D 109, 124061 (2024), \href{https://arxiv.org/abs/2404.15140v2}{arXiv:2404.15140v2}.
+\bibitem{ovalle} J. Ovalle, Phys. Rev. D 109, 104032 (2024), \href{https://doi.org/10.1103/PhysRevD.109.104032}{DOI}.
+\bibitem{zas} O. B. Zaslavskii, Phys. Lett. B 875, 140366 (2026), \href{https://arxiv.org/abs/2509.00899v3}{arXiv:2509.00899v3}.
+\end{thebibliography}
+\end{document}
