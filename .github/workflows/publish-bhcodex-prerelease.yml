@@ -1,0 +1,83 @@
+name: Publish BHCodex RC5 research pre-release
+on:
+  push:
+    branches: ['research/rc5-unified']
+    paths: ['.github/workflows/publish-bhcodex-prerelease.yml']
+permissions:
+  contents: read
+concurrency:
+  group: publish-v2.0.0-rc.5
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 93f42b00c32e4e702676f195313e9349cd99fdfb
+          path: _bhr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: c018be076a399b3a5e695a4c5faba198523d91c0
+          path: _vig
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "93f42b00c32e4e702676f195313e9349cd99fdfb"
+          test "$(git -C _vig rev-parse HEAD)" = "c018be076a399b3a5e695a4c5faba198523d91c0"
+          python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: |
+          mkdir -p release-evidence
+          set -o pipefail
+          python -m pytest -q | tee release-evidence/bhcodex-tests.txt
+          (cd _bhr && python -m pytest -q) | tee release-evidence/bhruler-tests.txt
+          (cd _vig && python -m pytest -q) | tee release-evidence/vig-tests.txt
+          python -m bhcodex.rc5 --output release-evidence/rc5 --bhr-root _bhr
+          python -m pip freeze > release-evidence/environment.lock.txt
+          git rev-parse HEAD > release-evidence/bhcodex_commit.txt
+          git -C _bhr rev-parse HEAD > release-evidence/bhruler_commit.txt
+          git -C _vig rev-parse HEAD > release-evidence/vig_commit.txt
+          cp docs/PRERELEASE.md release-evidence/PRERELEASE.md
+          (cd release-evidence && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+          zip -qr bhcodex-v2.0.0-rc.5-evidence.zip release-evidence
+          sha256sum bhcodex-v2.0.0-rc.5-evidence.zip > bhcodex-v2.0.0-rc.5-evidence.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            bhcodex-v2.0.0-rc.5-evidence.zip
+            bhcodex-v2.0.0-rc.5-evidence.zip.sha256
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+      - name: Publish immutable research checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c bhcodex-v2.0.0-rc.5-evidence.zip.sha256
+          if gh release view 'v2.0.0-rc.5' --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to replace it'
+            exit 1
+          fi
+          gh release create 'v2.0.0-rc.5' bhcodex-v2.0.0-rc.5-evidence.zip bhcodex-v2.0.0-rc.5-evidence.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'BHCodex v2.0.0 RC5' --notes-file docs/PRERELEASE.md --prerelease --latest=false

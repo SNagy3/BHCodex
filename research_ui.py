@@ -18,8 +18,8 @@ from bhcodex.observables import sv_exact
 ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title="BHCodex Observatory",layout="wide")
 st.title("BHCodex Observatory")
-st.caption("RC4 development | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
-panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Reconstruction Observatory","Scientific documentation"])
+st.caption("RC5 development | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
+panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Reconstruction Observatory","Unified consistency","Scientific documentation"])
 
 def table(df,name):
     st.dataframe(df,hide_index=True)
@@ -100,6 +100,16 @@ try:
                 df=pd.DataFrame({"z":z,"reconstructed radius":r,"true radius":[density(name,u,w)[1] for w in z]})
                 st.line_chart(df.set_index("z"));table(df,"inverse_geometry")
         except ImportError:st.info("Install pinned VIG Alpha.3 source.")
+    elif panel=="Unified consistency":
+        st.caption("Pinned BHRuler, VIG and BHCodex comparisons in declared dimensionless geometry.")
+        try:
+            from bhcodex.unified import comparison
+            name=st.selectbox("Shared spherical metric",list(MODELS))
+            p=0. if name=="schwarzschild" else .5*MODELS[name].u_ext
+            if st.button("Compare three repositories"):
+                x=comparison(name,p)
+                table(pd.DataFrame({"quantity":list(x),"value":[str(v) for v in x.values()]}),"consistency")
+        except ImportError:st.info("Install pinned BHRuler and VIG source.")
     elif panel=="Research catalog":
         dirs=[ROOT/x for x in ("alpha2_artifacts","alpha3_artifacts","alpha4_artifacts","beta1_artifacts","research_artifacts")]
         files=[p for d in dirs if d.is_dir() for p in sorted(d.glob("*.csv"))]

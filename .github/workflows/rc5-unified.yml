@@ -1,0 +1,50 @@
+name: RC5 three-repository consistency
+on:
+  push:
+    branches: ['research/rc5-unified']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 93f42b00c32e4e702676f195313e9349cd99fdfb
+          path: _bhr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: c018be076a399b3a5e695a4c5faba198523d91c0
+          path: _vig
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "93f42b00c32e4e702676f195313e9349cd99fdfb"
+          test "$(git -C _vig rev-parse HEAD)" = "c018be076a399b3a5e695a4c5faba198523d91c0"
+          python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: python -m pytest -q
+      - run: cd _bhr && python -m pytest -q
+      - run: cd _vig && python -m pytest -q
+      - run: python -m bhcodex.rc5 --output rc5_artifacts --bhr-root _bhr
+      - run: |
+          python -m pip freeze > rc5_artifacts/environment.lock.txt
+          git rev-parse HEAD > rc5_artifacts/bhcodex_commit.txt
+          git -C _bhr rev-parse HEAD > rc5_artifacts/bhruler_commit.txt
+          git -C _vig rev-parse HEAD > rc5_artifacts/vig_commit.txt
+          cd rc5_artifacts && sha256sum environment.lock.txt bhcodex_commit.txt bhruler_commit.txt vig_commit.txt >> sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhcodex-rc5-consistency
+          path: rc5_artifacts/
