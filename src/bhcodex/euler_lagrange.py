@@ -12,7 +12,7 @@ def delta_derivative(r,a,u):
     mp=6*u*u*r*r/denom**2
     return r*r-2*m*r+a*a,2*r-2*m-2*r*mp
 
-def solve_stationary(a,u,edge=1e-4,tol=1e-7):
+def solve_stationary(a,u,edge=1e-4,tol=1e-7,profile=False):
     if not 0<=u<extremal_u(a):raise ValueError("outside domain")
     base=candidate_volume(a,u)
     def ode(x,y):
@@ -41,7 +41,10 @@ def solve_stationary(a,u,edge=1e-4,tol=1e-7):
     integrand=np.sqrt((rr*rr+a*a*xx*xx)*W)
     tail=edge*(integrand[-1]+np.sqrt((rp*rp+a*a)*(-Dp)))/2
     rate=4*np.pi*(trapezoid(integrand,xx)+tail)
-    return dict(a=a,u=u,edge=edge,rate=rate,constant_rate=base["C_rate"],
+    result=dict(a=a,u=u,edge=edge,rate=rate,constant_rate=base["C_rate"],
         pole_radius=rp,equatorial_radius=float(rr[0]),min_margin=float(np.min(W)),
         max_rms_residual=float(np.max(sol.rms_residuals)),nodes=len(sol.x),
         status="stationary BVP; approximate pole and sampled constraints")
+    if profile:
+        result["profile"]=(np.r_[xx,1.],np.r_[rr,rp],np.r_[qq,qq[-1]])
+    return result

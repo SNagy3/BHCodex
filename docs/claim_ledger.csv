@@ -7,3 +7,8 @@ C-005,Higher-order fingerprint coefficients,provisional,src/bhcodex/higher_order
 C-006,Rotating stationary volume,experimental,src/bhcodex/euler_lagrange.py,not global maximality
 C-007,Identifiability,experimental,src/bhcodex/observatory.py,finite library and synthetic noise
 C-008,Observational constraints,not_established,none,no calibrated likelihoods
+C-009,Exact regular-core fingerprint degeneracy,derived_restricted,docs/EXACT_NONUNIQUENESS.md,static selected observables and constant-radius volume
+C-010,Regular-core effective NEC and WEC,derived,src/bhcodex/nonuniqueness.py,no dynamical matter or stability claim
+C-011,Rotating stationary second variation,experimental,src/bhcodex/rotating_surface.py,finite even trial modes
+C-012,Fisher observable selection,experimental,src/bhcodex/information.py,declared basis covariance and prior
+C-013,Held-out synthetic recovery,experimental,src/bhcodex/ood.py,finite candidate library
