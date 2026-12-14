@@ -1,0 +1,40 @@
+name: USRF Beta foundation three-project validation
+on:
+  push:
+    branches: ['research/usrf-beta1']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/BHRuler
+          ref: 8c008c6a83386e37cc43756c1ad220841fe71260
+          path: _bhr
+      - uses: actions/checkout@v4
+        with:
+          repository: SNagy3/VIG-Framework
+          ref: 7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98
+          path: _vig
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C _bhr rev-parse HEAD)" = "8c008c6a83386e37cc43756c1ad220841fe71260"
+          test "$(git -C _vig rev-parse HEAD)" = "7ab830ae6e1063135c2f0f67bd8c12f8c76a3d98"
+          python -m pip install -e '.[dev,ui]' -e './_bhr[dev,ui]' -e './_vig[dev,ui]'
+      - run: python -m pytest -q
+      - run: cd _bhr && python -m pytest -q
+      - run: cd _vig && python -m pytest -q
+      - run: python -m bhcodex.beta_atlas --output beta-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usrf-beta-evidence
+          path: beta-evidence/
