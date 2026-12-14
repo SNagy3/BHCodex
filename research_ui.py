@@ -18,7 +18,7 @@ from bhcodex.observables import sv_exact
 ROOT=Path(__file__).resolve().parent
 st.set_page_config(page_title="BHCodex Observatory",layout="wide")
 st.title("BHCodex Observatory")
-st.caption("Beta.1 | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
+st.caption("RC2 | Geometrized units G=c=M=1 | Research review candidate. Not observational evidence.")
 panel=st.sidebar.radio("Research workspace",["Geometry explorer","Fingerprint atlas","Interior laboratory","Physical admissibility","Inverse observatory","Mathematical laboratory","Research catalog","Scientific documentation"])
 
 def table(df,name):
