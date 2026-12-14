@@ -22,9 +22,11 @@ class Metric:
     def functions(self):
         A, R = self.A, self.R
         H = R**2
-        L2 = H**2*sp.diff(A,r)/(A*sp.diff(H,r)-H*sp.diff(A,r))
-        return sp.lambdify((r,u), [A,R,sp.diff(A,r),sp.diff(H,r),
-            L2,sp.diff(L2,r), A*sp.diff(H,r)-H*sp.diff(A,r)], "numpy")
+        N = H**2*sp.diff(A,r)
+        D = A*sp.diff(H,r)-H*sp.diff(A,r)
+        # Marginal stability numerator; no divisions by the photon pole D=0.
+        S = sp.diff(N,r)*D-N*sp.diff(D,r)
+        return sp.lambdify((r,u), [A,R,sp.diff(A,r),sp.diff(H,r),N,S,D], "numpy")
     def values(self,x,p):
         if not 0 <= p < self.u_ext:
             raise ValueError("outside open black-hole domain")
@@ -49,7 +51,8 @@ MODELS = {
 def crossings(fn,grid):
     roots=[]
     with np.errstate(all="ignore"):
-        vals=[fn(x) for x in grid]
+        vals=np.asarray(fn(grid),dtype=float)
+        if vals.ndim==0: vals=np.full(len(grid),float(vals))
         for a,b,fa,fb in zip(grid[:-1],grid[1:],vals[:-1],vals[1:]):
             if not np.isfinite(fa) or not np.isfinite(fb): continue
             if fa==0: roots.append(float(a))
@@ -70,12 +73,13 @@ def exterior(metric,p):
     roots=crossings(dl,grid)
     stable=[]
     for x in roots:
-        A,R,Ap,Hp,L2,_,D=metric.values(x,p)
-        if A>0 and D>0 and L2>0 and Hp>0 and Ap>0 and dl(x*(1-1e-5))<0<dl(x*(1+1e-5)):
+        A,R,Ap,Hp,N,_,D=metric.values(x,p)
+        if A>0 and D>0 and N>0 and Hp>0 and Ap>0 and dl(x*(1-1e-5))<0<dl(x*(1+1e-5)):
             stable.append(x)
     if not stable: raise ValueError("no resolved physical ISCO")
     x=max(stable) # outermost stable branch, not all possible disconnected branches
-    A,R,Ap,Hp,L2,_,D=metric.values(x,p)
+    A,R,Ap,Hp,N,_,D=metric.values(x,p)
+    L2=N/D
     omega=np.sqrt(Ap/Hp)
     E=np.sqrt(A*(1+L2/R**2))
     def photon(x):
@@ -104,7 +108,11 @@ def interior(metric,p):
     candidates=[]
     for l,h in zip(bounds[:-1],bounds[1:]):
         if metric.lapse((l+h)/2,p)>=0: continue
-        grid=np.linspace(l,h,401); vals=[objective(x) for x in grid]
+        grid=np.linspace(l,h,401); vals=np.zeros_like(grid)
+        positive=grid>0
+        A,R,*_=metric.values(grid[positive],p)
+        vals[positive]=R**4*np.maximum(0.,-A)
+        vals[0]=objective(grid[0])
         candidates.extend([(vals[0],l),(vals[-1],h)])
         for i in range(1,len(grid)-1):
             if vals[i]>=vals[i-1] and vals[i]>=vals[i+1] and vals[i]>0:

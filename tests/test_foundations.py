@@ -49,3 +49,10 @@ def test_inverse():
 
 def test_degenerate_fit():
     with pytest.raises(ValueError): local_polynomial([1,1,1],[1,.9,.8])
+
+def test_photon_pole_is_regular_for_geometric_quantities():
+    from bhcodex.geometry import MODELS
+    A,R,Ap,Hp,N,S,D=MODELS["schwarzschild"].values(3.,0.)
+    assert A==pytest.approx(1/3)
+    assert D==pytest.approx(0.)
+    assert np.isfinite(S)
