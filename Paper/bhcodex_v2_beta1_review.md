@@ -86,8 +86,17 @@ Alpha.4: 80 regression tests on Python 3.10 and 3.12; 21 independent
 precision replication cases, maximum discrepancy 8.88e−15; 441
 restricted stationary rotating cases, 67 pinned upstream comparisons.
 Beta.1 outputs proof certificate, tensor cross-checks, horizon profiles,
-Galerkin spectra and artifact manifest checks. Insert reviewed numerical
-tables only after inspecting the generated reports and files.
+Galerkin spectra and artifact manifest checks. The automated Beta.1 report (commit 1576b1a) records 96 passing tests,
+50 horizon cases, 168 direct tensor comparisons, 21 nonlinear coordinate
+checks and 35 spectral cases. Maximum reported tensor discrepancy was
+2.08e-15, and maximum gauge discrepancy 3.28e-13 (defined in beta1.py).
+The 32-mode largest Ritz eigenvalues were negative in all sampled cases;
+this is not a rigorous infinite-dimensional spectral bound. The triple
+inner-zero construction exhibited negative sampled NEC/WEC margins,
+so it is a geometric counterexample, not a physically admissible solution
+under those conditions. Three historical artifact manifests passed
+checksum verification. See docs/BETA1_RESULTS.md for the pinned report
+and artifact. Independent review and manual figure inspection remain open.
 
 ## 7. Scope and related work
 Compact Schwarzschild-like configurations with p_r=−rho and regular
