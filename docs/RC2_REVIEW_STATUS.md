@@ -1,0 +1,8 @@
+# RC2 review status
+Pinned numerical workflow commit 2b63f594de6d142bf3cbab0c6e2642fe547469bb.
+https://github.com/SNagy3/BHCodex/actions/runs/49293933522
+Independent replication artifact: https://github.com/SNagy3/BHCodex/actions/runs/49293933522/artifacts/16754780277
+36 static cases; max abs K discrepancy 1.1102230246251565e-14, C 9.992007221626409e-16; max ISCO radius criterion discrepancy 4.529709940470639e-14. 25 rotating cases; max C discrepancy 9.41453803804393e-10; largest FE eigenvalue -21.232620770820958; largest sampled Schur complement -3.368136912205393; no reported failed cases. Pointwise sample not uniform certification.
+Fresh alpha3, alpha4 and beta1 jobs passed. The fresh alpha2 dense job remained running at the time of this record; inspect the workflow before claiming complete fresh replication. The downloaded CSVs of alpha3 and alpha4 agree exactly at parsed numeric precision with historical tables, and beta1 max scaled CSV discrepancy was 4.263256414435979e-13 (spectral convergence table). Hash manifests verified locally. The full new branch has not been externally reviewed.
+The generalized DEC obstruction is a restricted application of established vacuum conservation (Minguzzi, Gen Rel Grav 47, 32 (2015), doi:10.1007/s10714-015-1878-4). The slow-Kerr expansion agrees with Maurya et al., arXiv:2404.15140v2. Neither result is claimed as a new general theorem.
+Reviewer assignments: mathematical relativity for proofs and local implicit-function argument; numerical relativity for independent algorithms and full-spin bounds; astrophysics for assumptions and likelihoods. No reviewer has been contacted. See RC1_REVIEW_BRIEFS.md and INDEPENDENT_REVIEW.md.

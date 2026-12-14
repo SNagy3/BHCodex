@@ -16,3 +16,8 @@ C-014,Compact support DEC obstruction,derived,docs/BETA1_THEOREMS.md,nonnegative
 C-015,Triple inner horizon fingerprint degeneracy,derived_restricted_NEC_WEC_violation,src/bhcodex/horizon_audit.py,static cubic zero and restricted volume not stability
 C-016,Axisymmetric second variation spectrum,experimental,src/bhcodex/spectral.py,finite Galerkin approximations only
 C-017,Independent coordinate tensor consistency,numerical,src/bhcodex/tensor_audit.py,sampled coordinate charts away from horizons
+C-018,Independent radial-function exact fingerprint degeneracy,derived_restricted,docs/RC2_THEOREMS.md,normalized spherical structure and restricted volume
+C-019,Trapped smooth vacuum-matching DEC obstruction,derived_prior_art_application,docs/RC2_THEOREMS.md,regular diagonal areal trapped interval and conservation
+C-020,Stationary small-spin local coercivity,derived_provisional,docs/RC2_THEOREMS.md,implicit function theorem near Schwarzschild; neighborhood unquantified
+C-021,Published Kerr small-spin benchmark,derived_replicated,tests/test_rc2.py,arXiv:2404.15140v2
+C-022,Independent static and rotating numerical replication,numerical,Research/RC2/cleanroom.py,36 static and 25 rotating cases
